@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Quiz Fisiologia" />
+  <meta name="description" content="Quiz di esercitazione per il Primo Parziale di Fisiologia Cellulare e degli Organismi (UniTN)." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>Quiz di Fisiologia — Primo Parziale</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --border: #e4e7ec;
+      --border-strong: #cbd5e1;
+      --ink: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #86efac;
+
+      --err: #be123c;
+      --err-soft: #fff1f2;
+      --err-border: #fda4af;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.07);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: calc(24px + var(--safe-top)) 18px calc(96px + var(--safe-bottom));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      word-break: break-word;
+    }
+
+    /* ---------- HEADER (HOME) ---------- */
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 5vw, 2.05rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- CARDS & SECTIONS ---------- */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .link-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    @media (hover: hover) {
+      .text-btn:hover {
+        background: var(--accent-soft);
+      }
+    }
+
+    /* ---------- TYPE FILTERS ---------- */
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    @media (hover: hover) {
+      .type-pill:hover {
+        border-color: var(--border-strong);
+      }
+    }
+
+    .type-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .type-pill .dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      background: #fff;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .type-pill.active .dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .type-pill .pill-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .type-pill.active .pill-count {
+      color: var(--accent);
+    }
+
+    /* ---------- MODULE GRID ---------- */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .module-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      min-height: 60px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+      width: 100%;
+    }
+
+    .module-card:active {
+      transform: scale(0.99);
+    }
+
+    @media (hover: hover) {
+      .module-card:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-subtle);
+      }
+    }
+
+    .module-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .checkbox-box {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .module-card.selected .checkbox-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .module-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .module-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .module-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .module-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* ---------- STICKY START BAR ---------- */
+    .start-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 20;
+    }
+
+    .start-meta {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .start-meta strong {
+      color: var(--ink);
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 650;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        background: var(--surface-subtle);
+        border-color: #94a3b8;
+      }
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 0.9rem;
+    }
+
+    @media (hover: hover) {
+      .btn-ghost:hover {
+        background: #e5e7eb80;
+        color: var(--ink);
+      }
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-err-outline {
+      background: var(--err-soft);
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    /* ---------- QUIZ TOPBAR ---------- */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .score-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .score-pill.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .score-pill.err {
+      background: var(--err-soft);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.28s ease;
+    }
+
+    /* ---------- QUESTION CARD ---------- */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 26px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-module {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-type {
+      background: #f3f4f6;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .q-id {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.58;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    /* ---------- OPTIONS ---------- */
+    .options-vf {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .options-mc {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 16px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.97rem;
+      line-height: 1.48;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+
+    .options-vf .opt-btn {
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      min-height: 64px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    @media (hover: hover) {
+      .opt-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .options-vf .opt-key {
+      margin-top: 0;
+    }
+
+    .opt-label {
+      flex: 1;
+    }
+
+    .opt-status {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-left: 6px;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #14532d;
+    }
+
+    .opt-btn.is-correct .opt-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: #881337;
+    }
+
+    .opt-btn.is-wrong .opt-key {
+      background: var(--err);
+      border-color: var(--err);
+      color: #fff;
+    }
+
+    .opt-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* ---------- OPEN QUESTION AREA ---------- */
+    .open-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .open-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS Safari zoom on focus */
+      line-height: 1.5;
+      color: var(--ink);
+      resize: vertical;
+      background: var(--surface-subtle);
+    }
+
+    .open-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .self-grade-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* ---------- FEEDBACK BOX ---------- */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+
+    .feedback-box.err {
+      background: var(--err-soft);
+      border-color: var(--err-border);
+    }
+
+    .feedback-box.neutral {
+      background: #f8fafc;
+      border-color: var(--border-strong);
+    }
+
+    .feedback-title {
+      font-size: 0.98rem;
+      font-weight: 750;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.ok .feedback-title { color: var(--ok); }
+    .feedback-box.err .feedback-title { color: var(--err); }
+    .feedback-box.neutral .feedback-title { color: var(--ink); }
+
+    .feedback-text {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .quiz-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, monospace;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Hide keyboard hints on pure touch devices */
+    @media (hover: none) and (pointer: coarse) {
+      .shortcut-hint {
+        display: none;
+      }
+    }
+
+    /* ---------- SUMMARY SCREEN ---------- */
+    .summary-hero {
+      text-align: center;
+      padding: 26px 18px;
+    }
+
+    .summary-score-big {
+      font-size: clamp(2.6rem, 10vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      line-height: 1.05;
+      margin: 8px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-sub {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 460px;
+      margin: 0 auto 22px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.err { color: var(--err); }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mod-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mod-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mod-stat-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.87rem;
+    }
+
+    .mod-stat-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mod-stat-nums {
+      font-weight: 650;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--ok);
+      border-radius: 999px;
+    }
+
+    .review-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      background: var(--surface-subtle);
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.err { border-left-color: var(--err); }
+
+    .review-q {
+      font-weight: 650;
+      font-size: 0.94rem;
+      margin: 8px 0;
+      color: var(--ink);
+    }
+
+    .review-ans {
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .review-ans .tag-ok { color: var(--ok); font-weight: 700; }
+    .review-ans .tag-err { color: var(--err); font-weight: 700; }
+
+    .review-exp {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    /* ---------- MOBILE REFINEMENTS ---------- */
+    @media (max-width: 600px) {
+      .container {
+        padding: calc(14px + var(--safe-top)) 14px calc(108px + var(--safe-bottom));
+      }
+
+      .panel {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .question-card {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .q-prompt {
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+      }
+
+      .opt-btn {
+        padding: 14px 13px;
+        font-size: 0.95rem;
+      }
+
+      .start-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .start-meta {
+        text-align: center;
+        font-size: 0.86rem;
+      }
+
+      .start-bar .btn,
+      .summary-actions .btn,
+      #btn-reveal-open {
+        width: 100%;
+      }
+
+      .self-grade-row {
+        grid-template-columns: 1fr;
+      }
+
+      /* Floating sticky "Prossima domanda" CTA on mobile for one-thumb reach */
+      .quiz-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin-top: 0;
+        padding: 12px 14px calc(12px + var(--safe-bottom));
+        background: rgba(246, 247, 244, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        z-index: 30;
+      }
+
+      .quiz-footer.is-empty {
+        display: none;
+      }
+
+      .quiz-footer #btn-next {
+        width: 100%;
+        min-height: 50px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== SETUP SCREEN ==================== -->
+    <section id="screen-setup">
+      <header class="hero">
+        <span class="eyebrow">Fisiologia Cellulare · Primo Parziale</span>
+        <h1>Esercitazione a Quiz</h1>
+        <p>Scegli gli argomenti, rispondi in ordine casuale e controlla subito la correzione commentata.</p>
+      </header>
+
+      <div class="panel">
+        <div class="section-head">
+          <div class="section-title">Tipologia di domande</div>
+        </div>
+        <div class="type-row" id="type-filters">
+          <button type="button" class="type-pill active" data-type="vf">
+            <span class="dot">✓</span>
+            <span>Vero / Falso</span>
+            <span class="pill-count" id="count-vf"></span>
+          </button>
+          <button type="button" class="type-pill active" data-type="mc">
+            <span class="dot">✓</span>
+            <span>Scelta Multipla</span>
+            <span class="pill-count" id="count-mc"></span>
+          </button>
+          <button type="button" class="type-pill" data-type="open">
+            <span class="dot">✓</span>
+            <span>Domande Aperte</span>
+            <span class="pill-count" id="count-open"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <div class="section-title">Argomenti da includere</div>
+          <div class="link-actions">
+            <button type="button" class="text-btn" id="btn-select-all">Tutti</button>
+            <button type="button" class="text-btn" id="btn-select-none">Nessuno</button>
+          </div>
+        </div>
+        <div class="module-grid" id="module-grid"></div>
+      </div>
+
+      <div class="start-bar">
+        <div class="start-meta" id="start-meta"></div>
+        <button type="button" class="btn btn-primary" id="btn-start">Inizia test →</button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <button type="button" class="btn btn-ghost" id="btn-exit">← Esci</button>
+        <div class="progress-label" id="quiz-progress-label">1 / 1</div>
+        <div class="score-pills">
+          <span class="score-pill ok" id="live-ok">✓ 0</span>
+          <span class="score-pill err" id="live-err">✗ 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <article class="question-card">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge badge-module" id="q-module-badge"></span>
+            <span class="badge badge-type" id="q-type-badge"></span>
+          </div>
+          <span class="q-id" id="q-id-label"></span>
+        </div>
+
+        <div class="q-prompt" id="q-prompt"></div>
+
+        <!-- Options container (V/F or MC) -->
+        <div id="q-options"></div>
+
+        <!-- Open question container -->
+        <div id="q-open-area" class="open-box hidden">
+          <textarea id="open-input" class="open-textarea" placeholder="Facoltativo: annota qui i punti chiave prima di mostrare la soluzione..."></textarea>
+          <div>
+            <button type="button" class="btn btn-primary" id="btn-reveal-open">Mostra soluzione</button>
+          </div>
+        </div>
+
+        <!-- Real-time feedback -->
+        <div id="feedback-box" class="feedback-box hidden">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div class="feedback-text" id="feedback-text"></div>
+          <div id="open-grade-row" class="self-grade-row hidden">
+            <button type="button" class="btn btn-ok" id="btn-open-ok">✓ Sapevo rispondere</button>
+            <button type="button" class="btn btn-err-outline" id="btn-open-err">✗ Da ripassare</button>
+          </div>
+        </div>
+
+        <div class="quiz-footer is-empty" id="quiz-footer">
+          <div class="shortcut-hint" id="shortcut-hint"></div>
+          <button type="button" class="btn btn-primary hidden" id="btn-next">Prossima domanda →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SUMMARY SCREEN ==================== -->
+    <section id="screen-summary" class="hidden">
+      <div class="panel summary-hero">
+        <span class="eyebrow" id="summary-eyebrow">Sessione conclusa</span>
+        <div class="summary-score-big" id="summary-pct">0%</div>
+        <p class="summary-sub" id="summary-sub"></p>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val" id="sum-total">0</div>
+            <div class="stat-lbl">Risposte</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val ok" id="sum-ok">0</div>
+            <div class="stat-lbl">Corrette</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val err" id="sum-err">0</div>
+            <div class="stat-lbl">Sbagliate</div>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary hidden" id="btn-retry-errors"></button>
+          <button type="button" class="btn btn-secondary" id="btn-retry-same">Nuovo test (stessi argomenti)</button>
+          <button type="button" class="btn btn-ghost" id="btn-back-setup">Cambia argomenti</button>
+        </div>
+      </div>
+
+      <div class="panel" id="summary-modules-panel">
+        <div class="section-head">
+          <div class="section-title">Rendimento per modulo</div>
+        </div>
+        <div class="mod-breakdown" id="mod-breakdown"></div>
+      </div>
+
+      <div class="panel" id="summary-review-panel">
+        <div class="section-head">
+          <div class="section-title">Riepilogo domande</div>
+          <div class="review-controls">
+            <button type="button" class="filter-chip active" data-review="all">Tutte</button>
+            <button type="button" class="filter-chip" data-review="err">Solo errori</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const MODULES = [{"id": 1, "title": "La Cellula, gli Organelli e le Quattro Biomolecole"}, {"id": 2, "title": "Il Genoma, la Trascrizione e la Maturazione dell'mRNA"}, {"id": 3, "title": "Traduzione, Codice Genetico e Degradazione Proteica"}, {"id": 4, "title": "Proteine: Struttura, Enzimi, Smistamento, Citoscheletro e Giunzioni"}, {"id": 5, "title": "Ciclo Cellulare, Replicazione, Riparazione del DNA, Mitosi e Meiosi"}, {"id": 6, "title": "Elementi Trasponibili, Riarrangiamenti Genomici e Microsatelliti"}, {"id": 7, "title": "Comunicazione Cellulare, Recettori, Retina e Asse Endocrino"}, {"id": 8, "title": "Il Mitocondrio: Bioenergetica, Apoptosi, mtDNA e Dinamica"}];
+    const QUESTIONS = [{"id": "1.1", "module": 1, "type": "vf", "promptHtml": "I virus sono considerati le cellule procariotiche più piccole esistenti in natura perché possiedono un capside e materiale genetico.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "I virus <strong>non sono cellule<\/strong>: non hanno metabolismo proprio, non producono ATP e non possiedono ribosomi; sono parassiti obbligati che devono sfruttare i macchinari di una cellula ospite."}, {"id": "1.2", "module": 1, "type": "vf", "promptHtml": "Il nucleolo è una regione densa all&#x27;interno del nucleo, priva di membrana propria, dedicata alla sintesi degli RNA ribosomiali (rRNA).", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Il nucleolo non è delimitato da membrana lipidica ed è la fabbrica degli rRNA usati per assemblare i ribosomi (per questo è spesso ingrandito o multiplo nelle cellule tumorali che producono moltissime proteine)."}, {"id": "1.3", "module": 1, "type": "vf", "promptHtml": "Le catene di zuccheri legate alle proteine della membrana plasmatica (glicocalice) sporgono indifferentemente sia verso il citoplasma sia verso l&#x27;ambiente extracellulare.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Le catene zuccherine del glicocalice sporgono <strong>esclusivamente sul lato esterno<\/strong> della membrana plasmatica, dove fungono da segnale di riconoscimento e &quot;carta d&#x27;identità&quot; cellulare."}, {"id": "1.4", "module": 1, "type": "vf", "promptHtml": "Se un lisosoma si rompe accidentalmente nel citoplasma, i suoi enzimi digestivi vengono inattivati dal pH neutro citosolico, proteggendo la cellula dall&#x27;autodistruzione.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le idrolasi acide lisosomiali funzionano solo al pH acido (~ 5) interno al lisosoma; nel citoplasma (pH ~ 7.2) si disattivano."}, {"id": "1.5", "module": 1, "type": "vf", "promptHtml": "Il citoscheletro è un sistema di organelli delimitati da una doppia membrana lipidica che sostiene meccanicamente la cellula.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il citoscheletro è una rete di fibre proteiche <strong>completamente priva di membrana propria<\/strong>."}, {"id": "1.6", "module": 1, "type": "vf", "promptHtml": "A parità di peso, i carboidrati forniscono più del doppio dell&#x27;energia rispetto ai trigliceridi (grassi di riserva).", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È l&#x27;esatto contrario: 1 g di grassi fornisce circa 9 kcal, più del doppio di 1 g di carboidrati (~ 4 kcal). Per questo gli animali in letargo accumulano grasso."}, {"id": "1.7", "module": 1, "type": "vf", "promptHtml": "Il glicogeno è un polisaccaride altamente ramificato, caratteristica che consente alle cellule di fegato e muscoli di liberare rapidamente molte molecole di glucosio in parallelo.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le numerose estremità ramificate offrono tantissimi punti d&#x27;attacco simultanei per staccare glucosio in caso di bisogno immediato, riducendo al tempo stesso la pressione osmotica."}, {"id": "1.8", "module": 1, "type": "vf", "promptHtml": "L&#x27;adenina e la guanina sono basi azotate puriniche a doppio anello, mentre citosina, timina e uracile sono pirimidine a singolo anello.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Purine = A, G (doppio anello); Pirimidine = C, T (solo DNA), U (solo RNA) (singolo anello)."}, {"id": "1.9", "module": 1, "type": "vf", "promptHtml": "L&#x27;acetilazione delle code istoniche da parte degli enzimi HAT aggiunge cariche positive agli istoni, compattando la cromatina in eterocromatina spenta.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Gli istoni sono <em>già<\/em> carichi positivamente (lisine/arginine). L&#x27;acetilazione (HAT) <strong>neutralizza<\/strong> la carica positiva, allentando l&#x27;attrazione verso il DNA negativo e <strong>aprendo<\/strong> la cromatina in eucromatina trascrivibile."}, {"id": "1.10", "module": 1, "type": "vf", "promptHtml": "Nel DNA umano circa il 98% della sequenza codifica direttamente per proteine, mentre solo il 2% ha ruolo regolatore.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È il contrario: solo circa il <strong>2%<\/strong> del genoma umano codifica proteine, mentre il restante <strong>98%<\/strong> include regioni regolatrici, introni, elementi trasponibili e geni per RNA non codificanti."}, {"id": "1.11", "module": 1, "type": "mc", "promptHtml": "Il Reticolo Endoplasmatico Liscio (REL) è un organello che:", "options": [{"key": "a", "labelHtml": "È ricoperto di ribosomi per la sintesi delle proteine destinate alla secrezione."}, {"key": "b", "labelHtml": "È responsabile dello splicing degli introni dal pre-mRNA."}, {"key": "c", "labelHtml": "Contiene gli enzimi della catena respiratoria per la sintesi di ATP mediante ossigeno."}, {"key": "d", "labelHtml": "È la sede principale della sintesi dei lipidi, degli ormoni steroidei e della detossificazione di farmaci."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "Il REL (privo di ribosomi, molto sviluppato nel fegato) sintetizza lipidi/steroidi e detossifica farmaci. (a = RER; b = spliceosoma nel nucleo; c = mitocondri)."}, {"id": "1.12", "module": 1, "type": "mc", "promptHtml": "I fosfolipidi sono molecole fondamentali della cellula perché:", "options": [{"key": "a", "labelHtml": "Possiedono una testa polare idrofila e due code apolari idrofobiche."}, {"key": "b", "labelHtml": "In ambiente acquoso si dispongono spontaneamente a formare un doppio strato (bilayer)."}, {"key": "c", "labelHtml": "Costituiscono la struttura di base della membrana plasmatica e delle membrane degli organelli eucariotici."}, {"key": "d", "labelHtml": "Possono ospitare molecole di colesterolo intercalate che ne stabilizzano la fluidità."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le affermazioni descrivono correttamente la natura anfipatica e l&#x27;organizzazione dei fosfolipidi nelle membrane biologiche."}, {"id": "1.13", "module": 1, "type": "mc", "promptHtml": "I perossisomi sono organelli cellulari che:", "options": [{"key": "a", "labelHtml": "Demoliscono acidi grassi a catena molto lunga producendo perossido di idrogeno (H<sub>2<\/sub>O<sub>2<\/sub>), subito neutralizzato dall&#x27;enzima catalasi."}, {"key": "b", "labelHtml": "Producono i microfilamenti di actina per la contrazione muscolare."}, {"key": "c", "labelHtml": "Rappresentano il luogo esclusivo di conservazione del DNA genomico."}, {"key": "d", "labelHtml": "Sintetizzano gli amminoacidi essenziali mediante fotosintesi."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "I perossisomi svolgono reazioni ossidative (es. acidi grassi molto lunghi) e detossificano H<sub>2<\/sub>O<sub>2<\/sub> in H<sub>2<\/sub>O + O<sub>2<\/sub> tramite la catalasi."}, {"id": "1.14", "module": 1, "type": "mc", "promptHtml": "L&#x27;Apparato di Golgi svolge un ruolo essenziale nella cellula perché:", "options": [{"key": "a", "labelHtml": "Replica il DNA mitocondriale prima della mitosi."}, {"key": "b", "labelHtml": "Degrada le proteine citoplasmatiche etichettate con ubiquitina."}, {"key": "c", "labelHtml": "Riceve proteine dal RER, vi appone modifiche come la glicosilazione e le smista in vescicole verso membrana, lisosomi o secrezione."}, {"key": "d", "labelHtml": "Genera il gradiente protonico necessario alla sintesi di ATP."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "Il Golgi è la stazione di finitura (es. glicosilazione indispensabile per i canali ionici neuronali) e smistamento vescicolare. (a = mitocondri; b = proteasoma; d = mitocondri)."}, {"id": "1.15", "module": 1, "type": "mc", "promptHtml": "Per quanto riguarda gli acidi nucleici (DNA e RNA):", "options": [{"key": "a", "labelHtml": "Il DNA contiene lo zucchero ribosio e la base uracile."}, {"key": "b", "labelHtml": "L&#x27;RNA è sempre a doppio filamento antiparallelo per resistere tutta la vita cellulare."}, {"key": "c", "labelHtml": "I nucleotidi sono uniti da legami peptidici tra il gruppo amminico e quello carbossilico."}, {"key": "d", "labelHtml": "Gli acidi nucleici hanno una carica elettrica netta positiva dovuta ai gruppi fosfato."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "Il DNA ha <strong>desossiribosio<\/strong> e <strong>timina<\/strong> (a falsa); l&#x27;RNA è a singolo filamento temporaneo (b falsa); i nucleotidi sono uniti da <strong>legami fosfodiestere<\/strong> (c falsa); i gruppi fosfato conferiscono carica <strong>negativa<\/strong> (d falsa)."}, {"id": "1.16", "module": 1, "type": "mc", "promptHtml": "I procarioti (batteri) devono il loro enorme successo evolutivo a:", "options": [{"key": "a", "labelHtml": "Struttura semplice e basso costo energetico."}, {"key": "b", "labelHtml": "Riproduzione rapidissima per scissione binaria."}, {"key": "c", "labelHtml": "Capacità di formare spore dormienti ultra-resistenti in condizioni avverse."}, {"key": "d", "labelHtml": "Adattabilità a nicchie ambientali estreme, inclusa la flora intestinale umana."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Semplicità energetica, scissione binaria rapida, formazione di spore e versatilità ambientale sono i pilastri del successo biologico dei procarioti."}, {"id": "1.17", "module": 1, "type": "open", "promptHtml": "Descrivi le differenze fondamentali tra cellule procariotiche, cellule eucariotiche e virus.", "options": [], "answer": null, "explanationHtml": "I <strong>procarioti<\/strong> (batteri) sono cellule semplici prive di nucleo membranoso (DNA circolare nel nucleoide e possibili plasmidi), con parete di peptidoglicano e riproduzione per scissione binaria. Gli <strong>eucarioti<\/strong> hanno un vero nucleo a doppia membrana e una marcata <strong>compartimentalizzazione<\/strong> in organelli (RER, REL, Golgi, mitocondri, lisosomi, perossisomi) che separa reazioni chimiche diverse. I <strong>virus<\/strong> invece <strong>non sono cellule<\/strong>: consistono solo in DNA o RNA dentro un capside proteico, mancano di metabolismo, ATP e ribosomi, e sono parassiti obbligati di cellule viventi."}, {"id": "1.18", "module": 1, "type": "open", "promptHtml": "Spiega perché il DNA è organizzato in doppia elica mentre l&#x27;RNA è a singolo filamento, e come fa la cellula a impacchettare quasi 3 metri di DNA in un nucleo di 5 micrometri.", "options": [], "answer": null, "explanationHtml": "Il DNA è l&#x27;archivio &quot;master&quot; che deve durare intatto per tutta la vita cellulare: la doppia elica (con desossiribosio più stabile chimicamente) lo protegge da rotture e consente di riparare un filamento usando l&#x27;altro come copia di sicurezza. L&#x27;RNA è un messaggio temporaneo e &quot;spendibile&quot;: se si degrada la cellula lo ritrascrive subito. Per far stare 2.5-3 m di DNA in 5 μm, il filamento si avvolge attorno a rocchetti proteici di 8 <strong>istoni<\/strong> (H2A, H2B, H3, H4 × 2, bloccati da H1), formando i <strong>nucleosomi<\/strong> (&quot;collana di perle&quot;) che si ripiegano poi in fibre cromatiniche sempre più compatte."}, {"id": "1.19", "module": 1, "type": "open", "promptHtml": "Spiega con logica biofisica (cariche elettriche) come la cellula accende e spegne i geni modificando la cromatina (epigenetica).", "options": [], "answer": null, "explanationHtml": "Il DNA è carico <strong>negativamente<\/strong> (gruppi fosfato), mentre le code degli istoni sono cariche <strong>positivamente<\/strong> (lisine e arginine): l&#x27;attrazione elettrostatica li tiene strettamente uniti in <strong>eterocromatina<\/strong> chiusa e spenta. Gli enzimi <strong>HAT<\/strong> aggiungono gruppi acetile neutri sulle lisine, annullando la carica positiva degli istoni: l&#x27;attrazione viene meno, la cromatina si rilassa (<strong>eucromatina<\/strong>) e il gene si accende (gli enzimi <strong>HDAC<\/strong> fanno l&#x27;opposto). Anche la fosforilazione (aggiunge cariche negative che respingono il DNA) apre la cromatina, mentre la <strong>metilazione del DNA<\/strong> (DNMT) sulle isole CpG spegne stabilmente il gene."}, {"id": "1.20", "module": 1, "type": "open", "promptHtml": "Quali sono le 4 funzioni principali delle proteine di membrana e perché il colesterolo è una molecola indispensabile e non solo &quot;negativa&quot;?", "options": [], "answer": null, "explanationHtml": "Le proteine di membrana fungono da: (1) <strong>canali e trasportatori<\/strong> per ioni/molecole idrosolubili, (2) <strong>recettori<\/strong> per captare segnali esterni, (3) <strong>enzimi<\/strong> di superficie e (4) <strong>ancore<\/strong> verso il citoscheletro o la matrice. Il <strong>colesterolo<\/strong> è indispensabile perché si inserisce tra i fosfolipidi stabilizzando la corretta fluidità della membrana (evita il congelamento al freddo e l&#x27;eccessiva fluidità al caldo) ed è il precursore chimico di tutti gli <strong>ormoni steroidei<\/strong> (testosterone, estrogeni, cortisolo). Solo il suo eccesso nel sangue è dannoso, favorendo placche aterosclerotiche."}, {"id": "2.1", "module": 2, "type": "vf", "promptHtml": "Tutte le cellule dell&#x27;organismo umano possiedono esattamente lo stesso genoma nucleare, senza alcuna eccezione.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "I <strong>globuli rossi maturi<\/strong> perdono il nucleo durante la maturazione per fare spazio all&#x27;emoglobina (e i gameti possiedono un corredo dimezzato aploide 1n)."}, {"id": "2.2", "module": 2, "type": "vf", "promptHtml": "La lunghezza fisica di un cromosoma umano è sempre direttamente proporzionale al numero di geni codificanti che contiene.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Esistono tratti cromosomici quasi &quot;deserti&quot; e tratti molto densi di geni: la dimensione del cromosoma non garantisce proporzionalità con il numero di geni codificanti."}, {"id": "2.3", "module": 2, "type": "vf", "promptHtml": "La RNA Polimerasi II legge il filamento stampo di DNA in direzione 3&#x27; → 5&#x27; e sintetizza il nuovo filamento di RNA in direzione 5&#x27; → 3&#x27;.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "La sintesi degli acidi nucleici procede sempre in direzione 5&#x27; → 3&#x27;, leggendo in modo antiparallelo lo stampo 3&#x27; → 5&#x27;."}, {"id": "2.4", "module": 2, "type": "vf", "promptHtml": "Sullo stesso cromosoma tutti i geni vengono trascritti usando lo stesso identico filamento di DNA come stampo e procedendo nella stessa direzione.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Geni diversi sullo stesso cromosoma possono risiedere su filamenti opposti ed essere letti in direzioni opposte a seconda di come è orientato il loro promotore."}, {"id": "2.5", "module": 2, "type": "vf", "promptHtml": "Per aumentare rapidamente la produzione di un mRNA, la cellula accelera drasticamente la velocità della singola RNA Polimerasi II lungo il DNA.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "La velocità della RNA Polimerasi II è pressoché fissa (~ 30-40 nt/s). Per aumentare la resa la cellula fa partire *<em>più polimerasi in fila indiana (<\/em>in tandem<em>)<\/em>* sullo stesso gene."}, {"id": "2.6", "module": 2, "type": "vf", "promptHtml": "Gli enhancer sono sequenze regolatrici che devono trovarsi necessariamente a poche basi di distanza a monte del promotore per funzionare.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Gli enhancer (e i silencer) possono trovarsi a <strong>migliaia di basi di distanza<\/strong> (a monte o a valle) e agiscono tramite ripiegamento ad ansa del DNA (<em>looping<\/em>) connesso al promotore dal complesso <strong>Mediatore<\/strong>."}, {"id": "2.7", "module": 2, "type": "vf", "promptHtml": "I fattori di trascrizione specifici si legano al solco maggiore del DNA attraverso legami deboli, senza rompere o alterare chimicamente la doppia elica.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Il riconoscimento della sequenza consenso avviene tramite legami a idrogeno e interazioni elettrostatiche reversibili nel solco maggiore."}, {"id": "2.8", "module": 2, "type": "vf", "promptHtml": "Nei batteri, come negli eucarioti, l&#x27;mRNA subisce l&#x27;aggiunta di un cappuccio di 7-metilguanosina al 5&#x27; e di una lunga coda di poli-A al 3&#x27; prima di essere tradotto.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Capping, splicing e poliadenilazione sono tipici degli <strong>eucarioti<\/strong>. Nei batteri non c&#x27;è nucleo (trascrizione e traduzione sono accoppiate) e la terminazione avviene tramite una forcina (<em>stem-loop<\/em>), senza coda di poli-A."}, {"id": "2.9", "module": 2, "type": "vf", "promptHtml": "La coda di Poli-A al 3&#x27; dell&#x27;mRNA eucariotico viene sintetizzata dalla Poli(A) Polimerasi copiando una lunga sequenza di timine presente sul DNA del gene.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Dopo il taglio a valle del segnale <code>AAUAAA<\/code>, la Poli(A) Polimerasi aggiunge 200-250 adenine <strong>senza leggere alcuno stampo di DNA<\/strong> (consumando ATP)."}, {"id": "2.10", "module": 2, "type": "vf", "promptHtml": "Un errore di anche un solo nucleotide durante lo splicing può alterare l&#x27;intera cornice di lettura (<em>frameshift<\/em>) rendendo la proteina a valle completamente aberrante.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Poiché l&#x27;mRNA viene letto a triplette (codoni), sbagliare la giunzione tra esoni di una singola base sballa tutta la lettura successiva."}, {"id": "2.11", "module": 2, "type": "mc", "promptHtml": "Le tre RNA polimerasi eucariotiche svolgono compiti specializzati. Quale affermazione è corretta?", "options": [{"key": "a", "labelHtml": "La RNA Polimerasi I lavora nei mitocondri e sintetizza gli mRNA."}, {"key": "b", "labelHtml": "La RNA Polimerasi II trascrive tutti gli mRNA codificanti proteine, oltre a molti lncRNA e precursori di miRNA."}, {"key": "c", "labelHtml": "La RNA Polimerasi III è l&#x27;enzima che degrada gli introni nel citoplasma."}, {"key": "d", "labelHtml": "La RNA Polimerasi II sintetizza l&#x27;RNA in direzione 3&#x27; → 5&#x27;."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "b", "explanationHtml": "Pol I trascrive grandi rRNA nel nucleolo; Pol II trascrive mRNA, lncRNA e miRNA (sempre 5&#x27; → 3&#x27;); Pol III trascrive tRNA e rRNA 5S."}, {"id": "2.12", "module": 2, "type": "mc", "promptHtml": "Il fattore generale di trascrizione TFIIH è fondamentale all&#x27;avvio della trascrizione perché:", "options": [{"key": "a", "labelHtml": "Possiede attività elicasica che apre localmente la doppia elica del DNA."}, {"key": "b", "labelHtml": "Possiede attività chinasica che fosforila la coda (CTD) della RNA Polimerasi II, consentendole di staccarsi dal promotore."}, {"key": "c", "labelHtml": "Partecipa al montaggio del complesso di pre-inizio (PIC) insieme a TFIID/TBP e agli altri fattori generali."}, {"key": "d", "labelHtml": "Interviene anche nella riparazione del DNA per escissione di nucleotidi (NER)."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le proprietà caratterizzano TFIIH (elicasica + chinasica nella fuga dal promotore, membro del PIC, ed elicasi anche nella via NER)."}, {"id": "2.13", "module": 2, "type": "mc", "promptHtml": "Lo splicing dell&#x27;mRNA eucariotico è un processo che:", "options": [{"key": "a", "labelHtml": "Avviene nei ribosomi del citoplasma durante la sintesi della proteina."}, {"key": "b", "labelHtml": "Elimina gli esoni e salda insieme gli introni per formare l&#x27;mRNA maturo."}, {"key": "c", "labelHtml": "È catalizzato esclusivamente da enzimi lisosomiali a pH acido."}, {"key": "d", "labelHtml": "Impedisce a un singolo gene di produrre più di una proteina diversa."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "Lo splicing avviene nel <strong>nucleo<\/strong> tramite lo <strong>spliceosoma<\/strong>, elimina gli <strong>introni<\/strong> e salda gli <strong>esoni<\/strong>, e grazie allo <strong>splicing alternativo<\/strong> permette a un solo gene di produrre più isoforme proteiche."}, {"id": "2.14", "module": 2, "type": "mc", "promptHtml": "A cosa serve il cappuccio di 7-metilguanosina (5&#x27; Cap) aggiunto all&#x27;inizio del pre-mRNA?", "options": [{"key": "a", "labelHtml": "Protegge l&#x27;estremità 5&#x27; dell&#x27;mRNA dalla degradazione da parte delle esonucleasi."}, {"key": "b", "labelHtml": "Funge da segnale di riconoscimento per l&#x27;aggancio del ribosoma durante la traduzione."}, {"key": "c", "labelHtml": "Contribuisce al controllo qualità e all&#x27;esporto dell&#x27;mRNA attraverso i pori nucleari (legando il complesso CBC)."}, {"key": "d", "labelHtml": "Viene aggiunto precocemente già durante la trascrizione della RNA Polimerasi II."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Il 5&#x27; Cap agisce da &quot;casco protettivo&quot;, punto di aggancio ribosomiale, marcatore di qualità/esporto e viene apposto già sulle prime 20–30 basi trascritte."}, {"id": "2.15", "module": 2, "type": "mc", "promptHtml": "Dato il filamento <strong>codificante<\/strong> di DNA <code>5&#x27;-ATG-CCA-TGC-3&#x27;<\/code>, qual è la sequenza dell&#x27;mRNA prodotto dalla trascrizione?", "options": [{"key": "a", "labelHtml": "<code>5&#x27;-UAC-GGU-ACG-3&#x27;<\/code>"}, {"key": "b", "labelHtml": "<code>3&#x27;-AUG-CCA-UGC-5&#x27;<\/code>"}, {"key": "c", "labelHtml": "<code>5&#x27;-AUG-CCA-UGC-3&#x27;<\/code>"}, {"key": "d", "labelHtml": "<code>5&#x27;-ATG-CCA-TGC-3&#x27;<\/code>"}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "L&#x27;mRNA è complementare allo <em>stampo<\/em>, quindi ha la <strong>stessa sequenza e stessa direzione (5&#x27;→ 3&#x27;)<\/strong> del filamento <strong>codificante<\/strong>, semplicemente con <code>U<\/code> al posto di <code>T<\/code>."}, {"id": "2.16", "module": 2, "type": "mc", "promptHtml": "Come garantisce la cellula che nel citoplasma arrivino solo mRNA maturi e integri?", "options": [{"key": "a", "labelHtml": "Unendo la coda di poli-A a proteine di controllo (PABP), il Cap a CBC e le giunzioni esoniche a EJC, così che solo le particelle mRNP complete vengano esportate dal complesso TREX."}, {"key": "b", "labelHtml": "Trattenendo nel nucleo e degradando tramite l&#x27;esosoma gli RNA difettosi o con introni residui."}, {"key": "c", "labelHtml": "Facendo transitare l&#x27;mRNA maturo attraverso i pori nucleari selettivi."}, {"key": "d", "labelHtml": "Separando fisicamente trascrizione (nucleo) e traduzione (citoplasma) tramite l&#x27;involucro nucleare."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutti e quattro i punti compongono il sistema di controllo qualità ed esporto nucleare dell&#x27;mRNA eucariotico."}, {"id": "2.17", "module": 2, "type": "open", "promptHtml": "Descrivi la differenza tra filamento stampo e filamento codificante durante la trascrizione e spiega perché la RNA Polimerasi II ha bisogno del filamento stampo.", "options": [], "answer": null, "explanationHtml": "Il <strong>filamento codificante<\/strong> (5&#x27;→ 3&#x27;) porta la sequenza &quot;in chiaro&quot; del gene (identica all&#x27;mRNA, salvo T al posto di U). Tuttavia le basi azotate si legano solo per complementarità (A–U, C–G) e in modo antiparallelo: per costruire un mRNA in direzione 5&#x27;→ 3&#x27; identico al codificante, la RNA Polimerasi II deve leggere il suo &quot;negativo&quot;, ossia il <strong>filamento stampo<\/strong> (3&#x27;→ 5&#x27;), e sintetizzarne il complementare."}, {"id": "2.18", "module": 2, "type": "open", "promptHtml": "Descrivi le tre tappe di maturazione del pre-mRNA eucariotico spiegando lo scopo fisiologico di ciascuna.", "options": [], "answer": null, "explanationHtml": "1) <strong>5&#x27; Capping<\/strong> (7-metilguanosina testa-testa): protegge l&#x27;estremità 5&#x27; dalle esonucleasi e serve per l&#x27;aggancio del ribosoma nel citoplasma.<br>2) <strong>Splicing<\/strong> (mediato dallo spliceosoma con snRNA U1–U6): rimuove gli introni ripiegandoli a cappio (<em>lariat<\/em>) e salda con precisione gli esoni, rendendo possibile anche lo splicing alternativo.<br>3) <strong>Taglio al 3&#x27; e coda di Poli-A<\/strong> (dopo il segnale <code>AAUAAA<\/code>, aggiunta di 200-250 A senza stampo): protegge l&#x27;estremità 3&#x27;, funge da timer di stabilità dell&#x27;mRNA nel citoplasma e ne agevola l&#x27;esporto nucleare."}, {"id": "2.19", "module": 2, "type": "open", "promptHtml": "Che cos&#x27;è lo splicing alternativo e quale grande paradosso del genoma umano permette di spiegare?", "options": [], "answer": null, "explanationHtml": "Lo <strong>splicing alternativo<\/strong> è il meccanismo con cui, a partire dallo stesso pre-mRNA, la cellula può includere o saltare determinati esoni combinandoli in modo diverso a seconda del tessuto o dello stadio di sviluppo. Ciò spiega il paradosso per cui l&#x27;essere umano possiede solo circa <strong>21.000–22.000 geni codificanti<\/strong>, ma riesce a produrre <strong>oltre 100.000 proteine diverse<\/strong> (isoforme proteiche)."}, {"id": "2.20", "module": 2, "type": "open", "promptHtml": "Spiega come viene regolata l&#x27;accensione di un gene eucariotico a partire dal promotore, chiarendo il ruolo di TFIIH, enhancer e Mediatore.", "options": [], "answer": null, "explanationHtml": "La RNA Polimerasi II non sa partire da sola: i fattori generali (come TFIID/TBP sulla TATA box) la posizionano sul promotore formando il complesso di pre-inizio. <strong>TFIIH<\/strong> srotola il DNA (elicasi) e fosforila la coda della polimerasi (chinasi) liberandola dal promotore. Per modulare fortemente l&#x27;espressione, fattori trascrizionali specifici si legano a sequenze lontane (<strong>enhancer<\/strong>); il DNA si piega ad ansa (<em>looping<\/em>) e il complesso <strong>Mediatore<\/strong> fa da ponte fisico tra l&#x27;enhancer e la polimerasi sul promotore."}, {"id": "3.1", "module": 3, "type": "vf", "promptHtml": "Il codice genetico è definito &quot;ambiguo&quot; perché un singolo codone può specificare più amminoacidi diversi nella stessa cellula.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il codice genetico è <strong>univoco (non ambiguo)<\/strong> (1 codone = 1 solo amminoacido), ma è <strong>degenerato (ridondante)<\/strong> perché più codoni sinonimi possono codificare lo stesso amminoacido."}, {"id": "3.2", "module": 3, "type": "vf", "promptHtml": "Durante la traduzione l&#x27;mRNA viene letto in direzione 5&#x27; → 3&#x27; e la catena polipeptidica cresce dall&#x27;estremità N-terminale verso quella C-terminale.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "È la direzionalità universale della sintesi proteica sui ribosomi."}, {"id": "3.3", "module": 3, "type": "vf", "promptHtml": "Le regioni 5&#x27; UTR e 3&#x27; UTR dell&#x27;mRNA maturo vengono tradotte in amminoacidi che formano le estremità della proteina.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "<em>UTR<\/em> significa <em>Untranslated Regions<\/em>: vengono trascritte nell&#x27;mRNA maturo ma <strong>non tradotte<\/strong>; servono per aggancio del ribosoma (5&#x27; UTR) e regolazione/stabilità tramite miRNA (3&#x27; UTR)."}, {"id": "3.4", "module": 3, "type": "vf", "promptHtml": "Grazie al fenomeno del <em>wobble pairing<\/em> (oscillazione sulla terza base del codone), circa 50 tipi di tRNA sono sufficienti per leggere tutti i 61 codoni codificanti.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le prime due basi formano appaiamenti rigidi, mentre la terza tollera flessibilità spaziale permettendo a uno stesso tRNA di riconoscere più codoni sinonimi."}, {"id": "3.5", "module": 3, "type": "vf", "promptHtml": "L&#x27;energia chimica necessaria a formare il legame peptidico sul ribosoma proviene dall&#x27;ATP precedentemente consumato dall&#x27;amminoacil-tRNA sintetasi per caricare l&#x27;amminoacido sul tRNA.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "L&#x27;energia dell&#x27;ATP viene immagazzinata nel legame ad alta energia tra amminoacido e tRNA, e viene poi spesa direttamente nel ribosoma per formare il legame peptidico."}, {"id": "3.6", "module": 3, "type": "vf", "promptHtml": "La formazione del legame peptidico nel ribosoma è catalizzata da una proteina enzimatica della subunità minore 40S.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È catalizzata dall&#x27;<strong>rRNA 28S<\/strong> della <strong>subunità maggiore 60S<\/strong>, che agisce come un <strong>ribozima<\/strong> (enzima a RNA)."}, {"id": "3.7", "module": 3, "type": "vf", "promptHtml": "I ribosomi liberi nel citosol sintetizzano le proteine destinate alla secrezione extracellulare e ai lisosomi.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Proteine per secrezione, membrane e lisosomi vengono sintetizzate dai ribosomi associati al <strong>RER<\/strong>. I ribosomi liberi sintetizzano proteine per citosol, nucleo e mitocondri."}, {"id": "3.8", "module": 3, "type": "vf", "promptHtml": "Una mutazione missenso inserisce un codone di stop prematuro causando sempre la produzione di una proteina troncata.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Lo stop prematuro è generato da una mutazione <strong>nonsenso<\/strong>. La mutazione <strong>missenso<\/strong> sostituisce un amminoacido con un altro amminoacido diverso."}, {"id": "3.9", "module": 3, "type": "vf", "promptHtml": "I polisomi (poliribosomi) consistono in più ribosomi che traducono simultaneamente lo stesso filamento di mRNA per produrre molte copie della proteina in poco tempo.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "È la stessa logica parallela delle RNA polimerasi in tandem durante la trascrizione."}, {"id": "3.10", "module": 3, "type": "vf", "promptHtml": "La fosforilazione proteica è una modificazione post-traduzionale irreversibile catalizzata dalle fosfatasi.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È <strong>reversibile<\/strong> (interruttore ON/OFF): le <strong>chinasi<\/strong> aggiungono il gruppo fosfato (su Ser, Thr o Tyr), mentre le <strong>fosfatasi<\/strong> lo rimuovono."}, {"id": "3.11", "module": 3, "type": "mc", "promptHtml": "I codoni di STOP del codice genetico:", "options": [{"key": "a", "labelHtml": "Sono UAA, UAG e UGA."}, {"key": "b", "labelHtml": "Non codificano alcun amminoacido e non legano alcun tRNA."}, {"key": "c", "labelHtml": "Quando entrano nel sito A del ribosoma richiamano un Fattore di Rilascio (RF) proteico."}, {"key": "d", "labelHtml": "Determinano il rilascio della proteina finita e la separazione delle due subunità ribosomiali."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le opzioni descrivono con esattezza la fase di terminazione della traduzione."}, {"id": "3.12", "module": 3, "type": "mc", "promptHtml": "Nel ribosoma eucariotico (80S), i tre siti funzionali E, P e A servono a:", "options": [{"key": "a", "labelHtml": "Sintetizzare l&#x27;mRNA a partire dal DNA stampo."}, {"key": "b", "labelHtml": "Accogliere il nuovo amminoacil-tRNA (sito A), trattenere il tRNA con la catena in crescita (sito P) ed espellere il tRNA scarico (sito E)."}, {"key": "c", "labelHtml": "Ancorare il ribosoma ai microtubuli del citoscheletro per il trasporto assonale."}, {"key": "d", "labelHtml": "Fosforilare le proteine appena tradotte mediante chinasi integrate."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "b", "explanationHtml": "A = amminoacilico (ingresso), P = peptidilico (catena nascente), E = exit (uscita tRNA scarico)."}, {"id": "3.13", "module": 3, "type": "mc", "promptHtml": "Una mutazione puntiforme cambia il codone <code>UCA<\/code> (Serina) in <code>UCU<\/code> (Serina). Questa alterazione:", "options": [{"key": "a", "labelHtml": "È una mutazione nonsenso che tronca la proteina."}, {"key": "b", "labelHtml": "È una mutazione frameshift che sballa tutta la lettura a valle."}, {"key": "c", "labelHtml": "È una mutazione silente che non altera la sequenza amminoacidica della proteina."}, {"key": "d", "labelHtml": "Impedisce al ribosoma di riconoscere il 5&#x27; Cap dell&#x27;mRNA."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "Poiché <code>UCA<\/code> e <code>UCU<\/code> sono codoni sinonimi per la Serina, la proteina finale resta invariata (mutazione silente)."}, {"id": "3.14", "module": 3, "type": "mc", "promptHtml": "Il Sistema Ubiquitina–Proteasoma (UPS):", "options": [{"key": "a", "labelHtml": "È la via principale per smaltire proteine intracellulari solubili, danneggiate o regolatrici a vita breve (es. cicline)."}, {"key": "b", "labelHtml": "Usa la cascata enzimatica E1–E2–E3, dove gli oltre 600 enzimi E3 garantiscono la specificità per il bersaglio."}, {"key": "c", "labelHtml": "Utilizza catene di poliubiquitina come segnale di riconoscimento per il Proteasoma 26S."}, {"key": "d", "labelHtml": "Ricicla le molecole di ubiquitina e taglia la proteina in piccoli peptidi dentro il cilindro 20S (dopo srotolamento mediato da 19S con ATP)."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Ogni opzione è un tassello esatto del funzionamento dell&#x27;UPS."}, {"id": "3.15", "module": 3, "type": "mc", "promptHtml": "Quale delle seguenti affermazioni sulle molecole di tRNA è corretta?", "options": [{"key": "a", "labelHtml": "Sono proteine enzimatiche che tagliano il DNA in fase S."}, {"key": "b", "labelHtml": "Esistono in sole 3 varianti nella cellula umana, una per ciascun codone di stop."}, {"key": "c", "labelHtml": "Si trovano esclusivamente all&#x27;interno dei lisosomi a pH acido."}, {"key": "d", "labelHtml": "Sono degradati insieme all&#x27;amminoacido ogni volta che formano un legame peptidico."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "I tRNA sono molecole di <strong>RNA<\/strong> adattatrici (~ 50 specie) che lavorano nel <strong>citoplasma<\/strong> (e nei mitocondri) sui ribosomi, non legano i codoni di stop e vengono <strong>riciclati<\/strong> dopo l&#x27;uscita dal sito E."}, {"id": "3.16", "module": 3, "type": "mc", "promptHtml": "Come smaltisce la cellula le proteine di membrana plasmatica, le proteine extracellulari o interi organelli danneggiati?", "options": [{"key": "a", "labelHtml": "Mediante il proteasoma 26S dopo poliubiquitinazione citosolica."}, {"key": "b", "labelHtml": "Trasformandoli in trigliceridi nel reticolo endoplasmatico liscio."}, {"key": "c", "labelHtml": "Esportandoli intatti attraverso i pori nucleari nell&#x27;esosoma."}, {"key": "d", "labelHtml": "Mediante la via lisosomiale, sfruttando l&#x27;endocitosi e l&#x27;autofagia."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "Il proteasoma smaltisce proteine intracellulari solubili; per proteine di membrana/extracellulari (endocitosi) e grandi aggregati/organelli (autofagia) interviene la <strong>via lisosomiale<\/strong>."}, {"id": "3.17", "module": 3, "type": "open", "promptHtml": "Descrivi le caratteristiche del codice genetico e spiega che cos&#x27;è il fenomeno del <em>wobble pairing<\/em>.", "options": [], "answer": null, "explanationHtml": "Il codice genetico è letto a triplette (<strong>codoni<\/strong>: 4<sup>3<\/sup> = 64 combinazioni), è <strong>univoco<\/strong> (un codone corrisponde a un solo amminoacido) ed è <strong>degenerato/ridondante<\/strong> (61 codoni codificano 20 amminoacidi, con <code>AUG<\/code> come inizio/Metionina, più 3 codoni di stop <code>UAA, UAG, UGA<\/code>). I codoni sinonimi condividono di solito le prime due basi e variano sulla terza. Il <strong><em>wobble pairing<\/em><\/strong> è la flessibilità di appaiamento sulla 3ª base del codone, che permette a circa 50 tRNA di riconoscere tutti i 61 codoni codificanti."}, {"id": "3.18", "module": 3, "type": "open", "promptHtml": "Spiega brevemente le tre fasi della traduzione (inizio, allungamento, terminazione), indicando il ruolo dei siti E, P e A del ribosoma.", "options": [], "answer": null, "explanationHtml": "1) <strong>Inizio<\/strong>: la subunità minore 40S riconosce il 5&#x27; Cap, scorre fino al codone <code>AUG<\/code> (sequenza di Kozak), posiziona il tRNA-Met nel <strong>sito P<\/strong> e recluta la subunità maggiore 60S.<br>2) <strong>Allungamento<\/strong>: il nuovo amminoacil-tRNA entra nel <strong>sito A<\/strong>; l&#x27;rRNA 28S (ribozima) forma il legame peptidico trasferendo la catena dal sito P al sito A; il ribosoma trasloca di 3 nucleotidi (consumando GTP), il tRNA scarico esce dal <strong>sito E<\/strong> e il ciclo riparte.<br>3) <strong>Terminazione<\/strong>: un codone di STOP nel sito A richiama un Fattore di Rilascio (RF), che stacca la proteina completata e dissocia il ribosoma."}, {"id": "3.19", "module": 3, "type": "open", "promptHtml": "Classifica i diversi tipi di mutazioni puntiformi e frameshift spiegando il loro effetto sulla proteina finale.", "options": [], "answer": null, "explanationHtml": "Una <strong>mutazione silente<\/strong> cambia una base formando un codone sinonimo per lo stesso amminoacido (nessun effetto). Una <strong>mutazione missenso<\/strong> sostituisce un amminoacido con un altro (può alterare struttura e attività). Una <strong>mutazione nonsenso<\/strong> trasforma un codone in uno STOP prematuro, generando una proteina troncata e quasi sempre inattiva. Una <strong>mutazione frameshift<\/strong> (inserzione/delezione di 1 o 2 nucleotidi) sposta l&#x27;intera cornice di lettura a triplette a valle, generando una sequenza completamente aberrante."}, {"id": "3.20", "module": 3, "type": "open", "promptHtml": "Confronta le due grandi vie di degradazione proteica nella cellula (UPS e via lisosomiale), spiegando perché la degradazione controllata è vitale.", "options": [], "answer": null, "explanationHtml": "La proteolisi controllata elimina proteine mal ripiegate potenzialmente tossiche, ricicla amminoacidi e regola processi temporizzati (es. distruzione delle cicline nel ciclo cellulare). Il <strong>Sistema Ubiquitina–Proteasoma (UPS)<\/strong> smaltisce proteine intracellulari solubili marcandole con poliubiquitina tramite E1–E2–E3 (dove E3 dà la specificità) e demolendole nel Proteasoma 26S. La <strong>via lisosomiale<\/strong> smaltisce invece proteine di membrana/extracellulari (via endocitosi) e grandi aggregati o interi organelli (via autofagia) tramite idrolasi acide a pH ~ 5."}, {"id": "4.1", "module": 4, "type": "vf", "promptHtml": "Il legame peptidico può ruotare liberamente di 360° attorno all&#x27;asse C-N, rendendo la catena proteica completamente priva di vincoli geometrici.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Per risonanza elettronica il legame peptidico ha parziale carattere di doppio legame ed è <strong>rigido e planare<\/strong>. La flessibilità è confinata solo ai legami singoli del carbonio C<sub>α<\/sub>."}, {"id": "4.2", "module": 4, "type": "vf", "promptHtml": "La forza motrice principale del ripiegamento tridimensionale (struttura terziaria) delle proteine globulari in acqua è l&#x27;effetto idrofobico, che spinge i residui apolari verso l&#x27;interno.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le catene laterali apolari fuggono dall&#x27;acqua formando un core idrofobico interno, mentre i residui polari/carichi si espongono all&#x27;esterno verso l&#x27;ambiente acquoso."}, {"id": "4.3", "module": 4, "type": "vf", "promptHtml": "I ponti disolfuro (-S-S- tra due cisteine) si formano regolarmente nel citosol per stabilizzare tutti gli enzimi citosolici.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il citosol è un ambiente fortemente <strong>riducente<\/strong> che impedisce la formazione dei ponti disolfuro; essi si formano invece nell&#x27;ambiente <strong>ossidante del lume del RER<\/strong> (tipicamente in proteine secrete o di membrana)."}, {"id": "4.4", "module": 4, "type": "vf", "promptHtml": "Il taglio proteolitico del peptide C dalla proinsulina è un processo reversibile: separando le catene A e B dell&#x27;insulina matura, esse riescono a riassociarsi spontaneamente nella forma attiva.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il processo è <strong>irreversibile<\/strong>: il peptide C funge da impalcatura guida per allineare A e B prima della chiusura dei ponti disolfuro; una volta rimosso, le due catene separate non sono più in grado di ripiegarsi correttamente da sole."}, {"id": "4.5", "module": 4, "type": "vf", "promptHtml": "Gli enzimi accelerano le reazioni chimiche modificando favorevolmente il Δ G° (l&#x27;equilibrio termodinamico) della reazione.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Gli enzimi <strong>non modificano mai Δ G° né l&#x27;equilibrio<\/strong>: accelerano la velocità abbassando l&#x27;<strong>energia di attivazione (E<sub>a<\/sub>)<\/strong> attraverso la stabilizzazione dello stato di transizione."}, {"id": "4.6", "module": 4, "type": "vf", "promptHtml": "Il lisozima presente in saliva e lacrime uccide i batteri tagliando il peptidoglicano della loro parete cellulare e provocandone la rottura per shock osmotico.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Idrolizzando il legame β-1,4 tra NAM e NAG, il lisozima priva il batterio (iperosmotico) del suo guscio rigido: l&#x27;acqua entra massicciamente fino allo scoppio (lisi osmotica)."}, {"id": "4.7", "module": 4, "type": "vf", "promptHtml": "Nel trasporto nucleare, la direzionalità di importo ed esporto dipende dal gradiente della proteina Ran, ricca di Ran-GTP nel nucleo e di Ran-GDP nel citosol.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Ran-GTP nel nucleo lega l&#x27;importina facendole rilasciare il cargo; all&#x27;esterno nel citosol l&#x27;idrolisi a Ran-GDP rigenera il ciclo unidirezionale."}, {"id": "4.8", "module": 4, "type": "vf", "promptHtml": "Le chinesine sono motori molecolari che camminano lungo i microtubuli verso l&#x27;estremità (-) riportando i materiali esausti dalla sinapsi verso il soma neuronale.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È l&#x27;opposto: le <strong>chinesine<\/strong> vanno verso l&#x27;estremità <strong>(+)<\/strong> (trasporto <strong>anterogrado<\/strong>, dal soma al terminale sinaptico), mentre le <strong>dineine<\/strong> vanno verso <strong>(-)<\/strong> (trasporto <strong>retrogrado<\/strong>, dal terminale al soma)."}, {"id": "4.9", "module": 4, "type": "vf", "promptHtml": "I filamenti intermedi (come cheratine e lamine nucleari) possiedono una forte polarità (+/-) e sfruttano l&#x27;idrolisi di GTP per il trasporto di vescicole.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "I filamenti intermedi sono <strong>apolari<\/strong>, <strong>non legano né idrolizzano nucleotidi<\/strong> (né ATP né GTP) e <strong>non hanno motori associati<\/strong>: servono esclusivamente per la resistenza meccanica a trazione."}, {"id": "4.10", "module": 4, "type": "vf", "promptHtml": "Le giunzioni occludenti (<em>tight junctions<\/em>) impediscono sia il passaggio incontrollato di liquidi tra cellule epiteliali sia il mescolamento laterale tra proteine apicali e basolaterali.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Svolgono la doppia funzione di <strong>barriera<\/strong> (sigillo paracellulare) e <strong>recinto<\/strong> (<em>fence<\/em>, mantenimento della polarità cellulare)."}, {"id": "4.11", "module": 4, "type": "mc", "promptHtml": "Quale delle seguenti affermazioni sulle strutture secondarie delle proteine (α-elica e foglietto β) è corretta?", "options": [{"key": "a", "labelHtml": "Sono stabilizzate da legami a idrogeno regolari tra i gruppi dello scheletro polipeptidico (C=O e N-H)."}, {"key": "b", "labelHtml": "Nell&#x27;α-elica le catene laterali R sporgono verso l&#x27;esterno della spirale."}, {"key": "c", "labelHtml": "Nel foglietto β le catene laterali R sporgono alternativamente sopra e sotto il piano del foglietto."}, {"key": "d", "labelHtml": "Le eliche anfipatiche possiedono una faccia idrofobica e una idrofilica, utili per interagire con le membrane o formare supereliche."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le affermazioni descrivono fedelmente la geometria delle strutture secondarie proteiche."}, {"id": "4.12", "module": 4, "type": "mc", "promptHtml": "Gli esperimenti sull&#x27;antigene T del virus SV40 (<code>Lys128Thr<\/code>) e sul fattore di trascrizione epatico Foxa2 (<code>Thr156<\/code>) hanno dimostrato che:", "options": [{"key": "a", "labelHtml": "Le proteine entrano nel nucleo solo per diffusione passiva casuale senza alcun segnale."}, {"key": "b", "labelHtml": "La sequenza di localizzazione nucleare (NLS) è sequenza-specifica e la localizzazione nucleo/citosol può essere regolata dinamicamente mediante fosforilazione."}, {"key": "c", "labelHtml": "L&#x27;insulina distrugge il nucleo degli epatociti tramite autofagia."}, {"key": "d", "labelHtml": "I pori nucleari lasciano uscire solo gli amminoacidi singoli e mai proteine intere."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "b", "explanationHtml": "SV40 (<code>Lys128Thr<\/code>) prova che alterare una sola lisina dell&#x27;NLS blocca la proteina nel citosol; Foxa2 (<code>Thr156<\/code> fosforilato da Akt in risposta all&#x27;insulina vs mutante <code>Thr156Ala<\/code>) prova la regolazione dinamica tramite fosforilazione."}, {"id": "4.13", "module": 4, "type": "mc", "promptHtml": "Le tre classi del citoscheletro eucariotico comprendono:", "options": [{"key": "a", "labelHtml": "Microtubuli (tubulina, GTP, 25 nm), usati come binari di trasporto e per costruire il fuso mitotico."}, {"key": "b", "labelHtml": "Microfilamenti di actina (actina, ATP, 7-8 nm), usati per motilità cellulare, microvilli e anello contrattile della citochinesi."}, {"key": "c", "labelHtml": "Filamenti intermedi (cheratine, vimentina, neurofilamenti, lamine, 10 nm), dedicati alla resistenza meccanica."}, {"key": "d", "labelHtml": "Motori molecolari associati a microtubuli (chinesine/dineine) e actina (miosine), ma assenti sui filamenti intermedi."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "È la sintesi esatta delle tre grandi famiglie del citoscheletro."}, {"id": "4.14", "module": 4, "type": "mc", "promptHtml": "Le giunzioni comunicanti (<em>gap junctions<\/em>) sono strutture che:", "options": [{"key": "a", "labelHtml": "Ancorano i filamenti intermedi della cellula epiteliale alla lamina basale sottostante."}, {"key": "b", "labelHtml": "Impediscono qualsiasi scambio di ioni tra cellule del miocardio."}, {"key": "c", "labelHtml": "Formano canali idrofili (connessoni) che mettono in continuità diretta i citoplasmi di cellule adiacenti per il passaggio di ioni e piccole molecole (&lt;1000 Da)."}, {"key": "d", "labelHtml": "Svolgono la sintesi proteica dei neurotrasmettitori nei neuroni."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "Le <em>gap junctions<\/em> (6 connessine = connessone) assicurano l&#x27;accoppiamento elettrico sincrono (miocardio) e metabolico. (a = emidesmosomi)."}, {"id": "4.15", "module": 4, "type": "mc", "promptHtml": "Riguardo alle proteine fibrose extracellulari e agli anticorpi (IgG):", "options": [{"key": "a", "labelHtml": "Nel collagene la glicina ricorre ogni 3 amminoacidi perché è l&#x27;unico residuo abbastanza piccolo da entrare nell&#x27;asse centrale della tripla elica rigida."}, {"key": "b", "labelHtml": "L&#x27;elastina è un enzima proteolitico che digerisce la parete batterica per shock osmotico."}, {"key": "c", "labelHtml": "Gli anticorpi IgG sono acidi nucleici a singolo filamento prodotti nel nucleolo."}, {"key": "d", "labelHtml": "Il frammento F<sub>c<\/sub> degli anticorpi è la porzione variabile che riconosce l&#x27;epitopo antigenico."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "Solo <code>a<\/code> è vera. (b = lisozima, mentre l&#x27;elastina dà elasticità a vasi/polmoni; c = gli anticorpi sono proteine a 4 catene; d = è il frammento <strong>F<sub>ab<\/sub><\/strong> con il paratopo a legare l&#x27;epitopo, mentre F<sub>c<\/sub> è lo stelo costante)."}, {"id": "4.16", "module": 4, "type": "mc", "promptHtml": "Per quale motivo i neuroni non possono affidarsi alla diffusione passiva per rifornire di vescicole e mitocondri il terminale sinaptico?", "options": [{"key": "a", "labelHtml": "Perché i neuroni non possiedono citoplasma acquoso."}, {"key": "b", "labelHtml": "Perché le giunzioni occludenti bloccano il passaggio dei neurotrasmettitori dentro l&#x27;assone."}, {"key": "c", "labelHtml": "Perché i mitocondri vengono sintetizzati esclusivamente fuori dal neurone e devono attraversare la membrana sinaptica."}, {"key": "d", "labelHtml": "Perché gli assoni possono superare un metro di lunghezza e la diffusione passiva richiederebbe anni o decenni; serve invece un trasporto attivo lungo i microtubuli consumando ATP."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "Ribosomi e Golgi risiedono nel soma; su scale metriche la diffusione fallisce e intervengono chinesine (+) e dineine (-) sui microtubuli."}, {"id": "4.17", "module": 4, "type": "open", "promptHtml": "Descrivi i 4 livelli di organizzazione strutturale delle proteine e spiega l&#x27;importanza dei ponti disolfuro (citando anche il caso della proinsulina/peptide C).", "options": [], "answer": null, "explanationHtml": "1) <strong>Primaria<\/strong>: sequenza lineare di amminoacidi uniti da legami peptidici. 2) <strong>Secondaria<\/strong>: ripiegamenti locali (α-elica e foglietto β) tenuti da legami H sullo scheletro. 3) <strong>Terziaria<\/strong>: forma 3D finale guidata dall&#x27;effetto idrofobico e stabilizzata da interazioni deboli e <strong>ponti disolfuro (-S-S-)<\/strong> tra cisteine (&quot;chiodi molecolari&quot; covalenti formati nel lume ossidante del RER). 4) <strong>Quaternaria<\/strong>: assemblaggio di più subunità (es. emoglobina, anticorpi). Nella <strong>proinsulina<\/strong>, il <strong>peptide C<\/strong> allinea le catene A e B per chiudere correttamente 3 ponti disolfuro prima di essere tagliato via: il taglio è irreversibile perché senza peptide C le catene separate non sanno più ripiegarsi correttamente."}, {"id": "4.18", "module": 4, "type": "open", "promptHtml": "Spiega il meccanismo della triade catalitica (<code>Asp–His–Ser<\/code>) delle serina proteasi e come il lisozima uccide i batteri.", "options": [], "answer": null, "explanationHtml": "Gli enzimi accelerano le reazioni abbassando l&#x27;energia di attivazione (E<sub>a<\/sub>). Nella triade catalitica (<code>Asp 102 – His 57 – Ser 195<\/code>), il ripiegamento 3D avvicina tre residui distanti nella sequenza: Asp polarizza His, His strappa un protone al gruppo -OH di Ser trasformandolo in uno ione alcossido <strong>-O<sup>-<\/sup><\/strong> estremamente nucleofilo, capace di attaccare e tagliare il legame peptidico del substrato. Il <strong>lisozima<\/strong> idrolizza invece il legame β-1,4 tra NAM e NAG del peptidoglicano batterico: senza la parete rigida, il batterio iperosmotico richiama acqua fino allo scoppio per <strong>lisi osmotica<\/strong>."}, {"id": "4.19", "module": 4, "type": "open", "promptHtml": "Descrivi gli esperimenti su SV40 e Foxa2 e spiega come il gradiente di Ran rende unidirezionale il trasporto attraverso i pori nucleari.", "options": [], "answer": null, "explanationHtml": "Le proteine destinate al nucleo espongono un segnale basico (<strong>NLS<\/strong>) riconosciuto dalle importine, mentre quelle destinate all&#x27;uscita espongono un <strong>NES<\/strong> (esportine). Nel nucleo abbonda <strong>Ran-GTP<\/strong> (mantenuto da Ran-GEF), nel citosol <strong>Ran-GDP<\/strong> (Ran-GAP): nel nucleo Ran-GTP lega l&#x27;importina costringendola a rilasciare il cargo, imponendo un flusso unidirezionale. L&#x27;esperimento su <strong>SV40<\/strong> (<code>Lys128Thr<\/code>) dimostra che mutare una singola lisina nell&#x27;NLS blocca la proteina nel citosol; l&#x27;esperimento su <strong>Foxa2<\/strong> dimostra che l&#x27;insulina (via chinasi Akt) fosforila <code>Thr156<\/code> inducendo l&#x27;esporto di Foxa2 nel citosol per spegnere la gluconeogenesi (mentre il mutante non fosforilabile <code>Thr156Ala<\/code> resta nel nucleo)."}, {"id": "4.20", "module": 4, "type": "open", "promptHtml": "Descrivi le 5 tipologie di giunzioni cellulari negli epiteli, indicando le loro funzioni fisiologiche principali.", "options": [], "answer": null, "explanationHtml": "1) *<em>Giunzioni occludenti (<\/em>tight<em>)<\/em>* (claudine/occludine + actina): sigillano lo spazio tra cellule (barriera) e impediscono il mescolamento tra dominio apicale e basolaterale (recinto).<br>2) <strong>Giunzioni aderenti<\/strong> (caderine + actina): cintura continua di adesione meccanica.<br>3) <strong>Desmosomi<\/strong> (caderine + filamenti intermedi): &quot;rivetti&quot; ad altissima resistenza contro le trazioni (pelle, cuore).<br>4) <strong>Emidesmosomi<\/strong> (integrine + filamenti intermedi): ancorano la cellula alla lamina basale sottostante.<br>5) *<em>Giunzioni comunicanti (<\/em>gap junctions<em>)<\/em>* (connessoni): pori idrofili (&lt;1000 Da) che garantiscono accoppiamento elettrico sincrono (es. miocardio) e metabolico diretto tra citoplasmi adiacenti."}, {"id": "5.1", "module": 5, "type": "vf", "promptHtml": "La fase M (mitosi e citodieresi) occupa circa il 90–95% della durata complessiva del ciclo cellulare.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È l&#x27;<strong>Interfase<\/strong> (G1 + S + G2) a occupare il 90–95% del ciclo cellulare; la fase M è la fase più breve."}, {"id": "5.2", "module": 5, "type": "vf", "promptHtml": "Le chinasi ciclin-dipendenti (CDK) sono presenti nella cellula a livelli costanti, ma si attivano solo quando legano la corrispondente ciclina, la cui concentrazione oscilla nel ciclo.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le cicline sono le subunità regolatrici oscillanti (sintetizzate quando servono e poi demolite dal proteasoma) che accendono a turno le CDK."}, {"id": "5.3", "module": 5, "type": "vf", "promptHtml": "In assenza di fattori di crescita (mitogeni), la proteina oncosoppressore Retinoblastoma (Rb) lega e inibisce il fattore di trascrizione E2F, impedendo l&#x27;ingresso nella fase S.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Solo quando i mitogeni attivano Ciclina D + CDK4/6, Rb viene iper-fosforilato, cambia forma e libera E2F (superamento irreversibile del Punto di Restrizione)."}, {"id": "5.4", "module": 5, "type": "vf", "promptHtml": "Durante la replicazione del DNA in fase S, entrambi i nuovi filamenti (guida e ritardato) vengono sintetizzati in modo continuo e senza necessità di inneschi a RNA.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Poiché la DNA polimerasi lavora solo in direzione 5&#x27; → 3&#x27;, il filamento guida è sintetizzato in modo continuo, mentre il *<em>filamento ritardato (<\/em>lagging<em>)<strong> è sintetizzato in modo discontinuo a <\/strong>frammenti di Okazaki<\/em>*, ciascuno innescato da un primer a RNA."}, {"id": "5.5", "module": 5, "type": "vf", "promptHtml": "La deaminazione spontanea di una citosina non metilata genera timina, mentre quella di una 5-metilcitosina genera uracile.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "È l&#x27;esatto contrario: citosina → <strong>uracile<\/strong> (subito smascherato perché estraneo al DNA); <strong>5-metilcitosina<\/strong> (tipica delle isole CpG) → <strong>timina<\/strong> (crea una coppia G-T con due basi normali del DNA, diventando un potente <em>hotspot<\/em> mutageno)."}, {"id": "5.6", "module": 5, "type": "vf", "promptHtml": "La riparazione delle rotture a doppio filamento (DSB) tramite Ricombinazione Omologa (HR) è attiva in tutte le fasi del ciclo cellulare, inclusa la fase G1.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "L&#x27;<strong>HR<\/strong> è attiva <strong>solo in tarda fase S e G2<\/strong>, perché necessita della copia identica del <strong>cromatidio fratello<\/strong> duplicato come stampo. In G1 opera invece la <strong>NHEJ<\/strong> (senza stampo, veloce ma <em>error-prone<\/em>)."}, {"id": "5.7", "module": 5, "type": "vf", "promptHtml": "All&#x27;inizio della prometafase mitotica, la fosforilazione delle lamine nucleari provoca la disgregazione dell&#x27;involucro nucleare, le cui membrane si ritirano temporaneamente nel reticolo endoplasmatico.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Questo permette ai microtubuli del fuso di agganciare i cinetocori; poi in telofase le membrane del reticolo riformano i due nuovi involucri nucleari."}, {"id": "5.8", "module": 5, "type": "vf", "promptHtml": "Durante lo Spindle Assembly Checkpoint (SAC), finché anche un solo cinetocore non è correttamente agganciato, il complesso MCC sequestra Cdc20 mantenendo spento APC/C.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Solo quando tutti i cinetocori sono agganciati sotto tensione bipolare Cdc20 viene liberato, attiva APC/C, degrada la securina e libera la separasi che taglia le coesine."}, {"id": "5.9", "module": 5, "type": "vf", "promptHtml": "La meiosi produce 2 cellule figlie diploidi (2n) geneticamente identiche alla cellula madre per garantire il rinnovo dei tessuti somatici.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Quella è la <strong>mitosi<\/strong>. La <strong>meiosi<\/strong> avviene nelle cellule germinali e produce <strong>4 gameti aploidi (1n)<\/strong> tutti geneticamente diversi tra loro."}, {"id": "5.10", "module": 5, "type": "vf", "promptHtml": "Tra la Meiosi I e la Meiosi II avviene una seconda completa duplicazione del DNA in fase S.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il DNA si duplica <strong>una sola volta<\/strong> prima della Meiosi I; tra Meiosi I e Meiosi II non c&#x27;è alcuna sintesi di DNA (altrimenti il corredo non si dimezzerebbe a 1n)."}, {"id": "5.11", "module": 5, "type": "mc", "promptHtml": "Il sistema di Mismatch Repair (MMR):", "options": [{"key": "a", "labelHtml": "Corregge gli errori di appaiamento sfuggiti all&#x27;attività di correzione di bozze della DNA polimerasi dopo la replicazione."}, {"key": "b", "labelHtml": "Coinvolge i complessi proteici MutS (MSH2/MSH6) e MutL (MLH1/PMS2) per distinguere e riscrivere il filamento neosintetizzato."}, {"key": "c", "labelHtml": "Abbassa ulteriormente il tasso di errore replicativo fino a circa 1 errore ogni 10<sup>9<\/sup> basi."}, {"key": "d", "labelHtml": "Quando è difettoso per mutazioni ereditarie causa la Sindrome di Lynch (forte predisposizione al tumore del colon-retto)."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutti e quattro i punti caratterizzano fedelmente il sistema MMR e la sua rilevanza clinica."}, {"id": "5.12", "module": 5, "type": "mc", "promptHtml": "Quale sistema di riparazione del DNA interviene specificamente per rimuovere lesioni voluminose che distorcono la doppia elica, come i dimeri di timina indotti dai raggi UV o gli addotti del fumo di tabacco?", "options": [{"key": "a", "labelHtml": "Base Excision Repair (BER)."}, {"key": "b", "labelHtml": "Nucleotide Excision Repair (NER)."}, {"key": "c", "labelHtml": "Non-Homologous End Joining (NHEJ)."}, {"key": "d", "labelHtml": "Splicing alternativo."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "b", "explanationHtml": "Il <strong>NER<\/strong> (che usa anche TFIIH e rimuove un tratto di ~ 24-30 nt) ripara danni ingombranti da UV e fumo (difetti → <em>Xeroderma Pigmentosum<\/em>). BER ripara singole basi alterate; NHEJ ripara rotture a doppio filamento (DSB)."}, {"id": "5.13", "module": 5, "type": "mc", "promptHtml": "Riguardo alla riparazione delle rotture a doppio filamento (DSB) del DNA:", "options": [{"key": "a", "labelHtml": "La NHEJ è un meccanismo <em>error-free<\/em> attivo esclusivamente durante la mitosi."}, {"key": "b", "labelHtml": "La Ricombinazione Omologa (HR) unisce direttamente due monconi rotti senza usare alcuno stampo di riferimento."}, {"key": "c", "labelHtml": "I geni oncosoppressori BRCA1 e BRCA2 appartengono al sistema NER per i dimeri di timina."}, {"key": "d", "labelHtml": "Una rottura a doppio filamento non riparata prima della mitosi non provoca mai conseguenze per la cellula figlia."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "NHEJ è <em>error-prone<\/em> e attiva in tutte le fasi (a falsa); HR usa il cromatidio fratello identico come stampo (b falsa); BRCA1/2 operano nella via <strong>HR<\/strong> (c falsa); un DSB non riparato fa perdere interi bracci cromosomici con esiti catastrofici (d falsa)."}, {"id": "5.14", "module": 5, "type": "mc", "promptHtml": "Cosa accade se fallisce lo Spindle Assembly Checkpoint (SAC) durante la mitosi?", "options": [{"key": "a", "labelHtml": "I cromatidi fratelli possono subire una non-disgiunzione con spartizione diseguale tra le cellule figlie."}, {"key": "b", "labelHtml": "Si generano cellule figlie aneuploidi, con un numero anomalo di cromosomi in più o in meno (es. Trisomia 21 nei gameti)."}, {"key": "c", "labelHtml": "Nei tessuti somatici si alimenta l&#x27;instabilità cromosomica (CIN), caratteristica fondamentale dell&#x27;evoluzione maligna dei tumori solidi."}, {"key": "d", "labelHtml": "L&#x27;entrata prematura in anafase avviene in modo irreversibile dopo il taglio delle coesine da parte della separasi."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Il fallimento del SAC è la causa diretta di non-disgiunzione, aneuploidie e CIN tumorale."}, {"id": "5.15", "module": 5, "type": "mc", "promptHtml": "Quale delle seguenti affermazioni distingue correttamente la <strong>Meiosi I<\/strong> dalla <strong>Mitosi<\/strong>?", "options": [{"key": "a", "labelHtml": "Nella Meiosi I i cromosomi omologhi si appaiano formando tetradi, avviene il crossing-over e in anafase si separano i cromosomi omologhi dimezzando il corredo (2n → 1n)."}, {"key": "b", "labelHtml": "Nella Meiosi I non esiste profase e i cromosomi restano completamente decondensati."}, {"key": "c", "labelHtml": "Nella Mitosi avviene regolarmente il crossing-over tra cromatidi non fratelli per diversificare le cellule somatiche."}, {"key": "d", "labelHtml": "La Meiosi I produce 4 cellule diploidi identiche alla madre."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "La Meiosi I è la divisione <strong>riduzionale<\/strong> (2n → 1n) caratterizzata da tetradi, crossing-over in Profase I e separazione degli omologhi in Anafase I."}, {"id": "5.16", "module": 5, "type": "mc", "promptHtml": "I gemelli monozigoti sono gli unici individui geneticamente identici tra loro, mentre due normali fratelli condividono solo circa il 50% dei geni. La variabilità genetica nei gameti umani è generata principalmente da:", "options": [{"key": "a", "labelHtml": "La degradazione casuale dei mitocondri paterni tramite proteasoma."}, {"key": "b", "labelHtml": "L&#x27;attivazione di mutazioni nonsenso durante la fase G1 delle cellule somatiche."}, {"key": "c", "labelHtml": "L&#x27;assortimento indipendente delle 23 coppie di cromosomi omologhi in Anafase I e il crossing-over in Profase I."}, {"key": "d", "labelHtml": "Lo splicing alternativo degli introni del DNA mitocondriale."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "Assortimento indipendente (2<sup>23<\/sup> ≈ 8.4 milioni di combinazioni) + ricombinazione meiotica (crossing-over) rendono ogni gamete unico."}, {"id": "5.17", "module": 5, "type": "open", "promptHtml": "Spiega che cos&#x27;è il Punto di Restrizione (R) del ciclo cellulare e descrivi la logica dell&#x27;interruttore molecolare Ciclina D / CDK4-6 / Rb / E2F (inclusa la rilevanza clinica del retinoblastoma).", "options": [], "answer": null, "explanationHtml": "Il <strong>Punto di Restrizione (R)<\/strong> a fine G1 è il momento in cui la cellula si impegna irreversibilmente a duplicare il DNA e dividersi. Senza mitogeni, l&#x27;oncosoppressore <strong>Rb<\/strong> lega e inibisce il fattore di trascrizione <strong>E2F<\/strong>, tenendo spenti i geni della fase S. Quando arrivano fattori di crescita, viene prodotta <strong>Ciclina D<\/strong>, che attiva <strong>CDK4/6<\/strong>: il complesso iper-fosforila Rb facendogli cambiare conformazione e rilasciare E2F, che accende la fase S. Se mutazioni inattivano <em>RB1<\/em>, E2F resta costitutivamente libero e la cellula prolifera senza freni (causando il retinoblastoma pediatrico e molti tumori solidi)."}, {"id": "5.18", "module": 5, "type": "open", "promptHtml": "Confronta le due strategie cellulari di riparazione delle rotture a doppio filamento (DSB): NHEJ e Ricombinazione Omologa (HR).", "options": [], "answer": null, "explanationHtml": "La <strong>NHEJ<\/strong> (<em>Non-Homologous End Joining<\/em>, mediata da Ku70/80 e Ligasi IV) è attiva in <strong>tutte le fasi del ciclo<\/strong>: riattacca direttamente i due monconi rotti <strong>senza usare alcuno stampo<\/strong>, risultando rapidissima ma *<em>imprecisa (<\/em>error-prone<em>)<strong> perché lascia piccole delezioni o inserzioni. La <\/strong>Ricombinazione Omologa (HR)<strong> (mediata da Rad51, <\/strong>BRCA1 e BRCA2<strong>) è invece attiva <\/strong>solo in tarda fase S e G2<strong>, quando è presente il <\/strong>cromatidio fratello identico<strong> da usare come stampo per ricopiare fedelmente l&#x27;informazione perduta (<\/strong>accurata al 100%, <\/em>error-free***). Difetti in BRCA1/2 predispongono a tumori di mammella e ovaio."}, {"id": "5.19", "module": 5, "type": "open", "promptHtml": "Descrivi come lo Spindle Assembly Checkpoint (SAC) garantisce che i cromatidi fratelli si separino in modo sincrono e senza errori durante la mitosi.", "options": [], "answer": null, "explanationHtml": "Il SAC verifica che tutti i cinetocori dei cromosomi siano agganciati ai microtubuli del fuso sotto corretta tensione bipolare. Finché anche un solo cinetocore resta libero, il complesso <strong>MCC<\/strong> sequestra <strong>Cdc20<\/strong>, tenendo spenta la ligasi <strong>APC/C<\/strong>. Quando l&#x27;aggancio è completo su tutti i cromosomi, Cdc20 viene rilasciato e attiva APC/C, che manda a degradazione la <strong>Ciclina B1<\/strong> (uscita dalla mitosi) e la <strong>Securina<\/strong>. Liberata dalla securina, la proteasi <strong>Separasi<\/strong> taglia gli anelli di <strong>Coesina<\/strong>, provocando la separazione simultanea dei cromatidi fratelli verso i poli opposti (Anafase A e B)."}, {"id": "5.20", "module": 5, "type": "open", "promptHtml": "Metti a confronto Mitosi e Meiosi indicando tipo di cellule coinvolte, numero di divisioni, corredo finale e significato biologico.", "options": [], "answer": null, "explanationHtml": "La <strong>Mitosi<\/strong> avviene nelle cellule somatiche con <strong>1 sola divisione<\/strong> conservativa che separa i cromatidi fratelli, generando <strong>2 cellule diploidi (2n) identiche<\/strong> alla madre per crescita e rinnovo tissutale. La <strong>Meiosi<\/strong> avviene nelle cellule germinali con <strong>2 divisioni consecutive<\/strong> precedute da una sola fase S: nella <strong>Meiosi I (riduzionale)<\/strong> gli omologhi si appaiano in tetradi, eseguono il <strong>crossing-over<\/strong> e si separano dimezzando il corredo (2n → 1n); nella <strong>Meiosi II (equazionale)<\/strong> si separano i cromatidi fratelli. Si ottengono <strong>4 gameti aploidi (1n) geneticamente unici<\/strong>, base della riproduzione sessuata e della variabilità genetica."}, {"id": "6.1", "module": 6, "type": "vf", "promptHtml": "Quasi la metà dell&#x27;intero genoma umano (~ 45-50%) è composta da elementi trasponibili (TE), scoperti da Barbara McClintock.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Un tempo liquidati come &quot;DNA spazzatura&quot;, gli elementi trasponibili costituiscono quasi metà del genoma e contribuiscono a plasticità evolutiva (immunità, olfatto, corteccia cerebrale) e instabilità patologica."}, {"id": "6.2", "module": 6, "type": "vf", "promptHtml": "I trasposoni a DNA operano tramite un meccanismo <em>copy-and-paste<\/em> con intermedio a RNA e rappresentano oggi la classe più attiva nel genoma umano.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "I trasposoni a DNA usano un meccanismo <strong><em>cut-and-paste<\/em><\/strong> (tramite trasposasi, senza aumentare il numero di copie) e nell&#x27;uomo moderno sono <strong>relitti inattivi<\/strong>. A usare <em>copy-and-paste<\/em> con intermedio a RNA sono i <strong>retrotrasposoni<\/strong>."}, {"id": "6.3", "module": 6, "type": "vf", "promptHtml": "Gli elementi SINE (come le sequenze Alu) sono retrotrasposoni non autonomi: non codificano proteine ma &quot;parassitano&quot; l&#x27;enzima ORF2p prodotto da LINE-1 per integrarsi nel genoma.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Gli elementi Alu (~ 300 bp, trascritti dalla RNA Pol III) dirottano il macchinario enzimatico (ORF2p) di LINE-1 per retrotrasporre tramite TPRT."}, {"id": "6.4", "module": 6, "type": "vf", "promptHtml": "Nel meccanismo TPRT di LINE-1, la retrotrascrizione avviene direttamente sul DNA cromatinico usando il terminale 3&#x27;-OH libero creato dal taglio endonucleasico come primer.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "<em>Target-Primed Reverse Transcription<\/em>: ORF2p incide un filamento ricco di A/T, la coda poly-A dell&#x27;RNA si appaia alle timine e usa il 3&#x27;-OH genomico come innesco per sintetizzare il cDNA sul posto."}, {"id": "6.5", "module": 6, "type": "vf", "promptHtml": "Nei tessuti tumorali si osserva spesso un&#x27;ipermetilazione globale del genoma che blocca ancora più rigidamente gli elementi LINE-1 rispetto ai tessuti sani.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Nei tumori avviene una marcata <strong>ipometilazione globale<\/strong> che dereprime e riattiva i retrotrasposoni LINE-1 (biomarcatore di prognosi sfavorevole), favorendo la mutagenesi inserzionale in oncosoppressori (es. <em>APC, NF1, RB1<\/em>)."}, {"id": "6.6", "module": 6, "type": "vf", "promptHtml": "Anche quando sono completamente silenti dal punto di vista trascrizionale, le copie ripetute di elementi mobili possono innescare grandi delezioni e riarrangiamenti tramite NAHR.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "La loro semplice presenza fisica come sequenze ad altissima omologia dislocate lungo i cromosomi può causare appaiamenti sfasati e ricombinazioni errate (es. delezioni in <em>BRCA1/2<\/em> mediate da Alu)."}, {"id": "6.7", "module": 6, "type": "vf", "promptHtml": "Il meccanismo FoSTeS (<em>Fork Stalling and Template Switching<\/em>) richiede obbligatoriamente una rottura a doppio filamento (DSB) e un&#x27;estesa omologia di sequenza superiore all&#x27;85%.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Quelle sono le condizioni della <strong>NAHR<\/strong>. Il meccanismo <strong>FoSTeS<\/strong> avviene solo in Fase S per stallo della forcella replicativa, <strong>non richiede alcuna rottura DSB<\/strong> e sfrutta <strong>microomologie di appena 2–5 basi<\/strong>."}, {"id": "6.8", "module": 6, "type": "vf", "promptHtml": "Durante lo <em>slippage replicativo<\/em> sui microsatelliti, se l&#x27;ansa non appaiata si forma sul filamento neosintetizzato si verifica un&#x27;espansione (aumento di ripetizioni), mentre se si forma sullo stampo si ha una contrazione.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Se il loop è sul filamento nuovo la polimerasi aggiunge copie extra (+ ripetizioni); se è sullo stampo salta le basi nel loop (contrazione). Fisiologicamente il sistema MMR corregge questi loop."}, {"id": "6.9", "module": 6, "type": "vf", "promptHtml": "Nelle malattie da espansione di triplette come la Corea di Huntington (espansione CAG / poliglutamina), le ripetizioni si accorciano progressivamente di generazione in generazione attenuando la malattia.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Avviene il fenomeno opposto, detto <strong>anticipazione genetica<\/strong>: il numero di triplette tende ad <strong>allungarsi<\/strong> attraverso le generazioni, rendendo l&#x27;esordio clinico sempre più precoce e grave."}, {"id": "6.10", "module": 6, "type": "vf", "promptHtml": "I pazienti con carcinoma colorettale ad alta instabilità dei microsatelliti (MSI-H) hanno generalmente una prognosi migliore e rispondono molto meglio all&#x27;immunoterapia anti-PD-1 rispetto ai tumori stabili (MSS).", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Il deficit di MMR produce tantissimi neoantigeni da frameshift che trasformano la neoplasia in un &quot;tumore caldo&quot; infiltrato da linfociti T citotossici (TILs), eccezionalmente sensibile a farmaci anti-PD-1 (Pembrolizumab)."}, {"id": "6.11", "module": 6, "type": "mc", "promptHtml": "Le difese che le cellule sane utilizzano per mantenere silenti gli elementi trasponibili comprendono:", "options": [{"key": "a", "labelHtml": "Silenziamento epigenetico tramite metilazione CpG e compattamento in eterocromatina (es. proteine repressore KRAB)."}, {"key": "b", "labelHtml": "Degradazione post-trascrizionale degli RNA dei trasposoni sfuggiti tramite piccoli RNA (piRNA nei gameti, miRNA/siRNA nelle cellule somatiche)."}, {"key": "c", "labelHtml": "Fattori di restrizione cellulari antivirali che neutralizzano gli intermedi della retrotrascrizione."}, {"key": "d", "labelHtml": "Perdita di queste barriere (es. mutazioni da UV in KRAB o ipometilazione tumorale) comporta derepressione e instabilità genomica."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutti e quattro i punti riflettono i tre livelli di barriera cellulare e cosa accade quando cedono."}, {"id": "6.12", "module": 6, "type": "mc", "promptHtml": "In che modo una neoinserzione somatica di LINE-1 può inattivare un gene oncosoppressore (come <em>APC<\/em>, <em>NF1<\/em> o <em>RB1<\/em>)?", "options": [{"key": "a", "labelHtml": "Inserendosi in un esone e interrompendo la cornice di lettura (frameshift / stop prematuro)."}, {"key": "b", "labelHtml": "Inserendosi in un introne e alterando i segnali di riconoscimento dello spliceosoma (splicing aberrante)."}, {"key": "c", "labelHtml": "Contribuendo al modello a &quot;due colpi&quot; quando l&#x27;altro allele del gene è già mutato."}, {"key": "d", "labelHtml": "Azzerando la proteina freno (es. neurofibromina su RAS, o Rb su E2F) e favorendo la proliferazione tumorale."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le modalità spiegano la mutagenesi inserzionale oncogenica studiata a lezione."}, {"id": "6.13", "module": 6, "type": "mc", "promptHtml": "Quale affermazione sui <strong>microsatelliti (STR)<\/strong> è corretta?", "options": [{"key": "a", "labelHtml": "Sono lunghi tratti codificanti di 10.000 basi che codificano le proteine del fuso mitotico."}, {"key": "b", "labelHtml": "Non sono mai soggetti a variazioni di lunghezza durante la replicazione del DNA."}, {"key": "c", "labelHtml": "Si trovano esclusivamente all&#x27;interno del DNA circolare dei mitocondri."}, {"key": "d", "labelHtml": "Sono brevi sequenze di 1–6 bp ripetute in tandem; il profilo combinato di molti loci crea un&#x27;impronta genetica univoca usata in genetica forense e test di paternità."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "I microsatelliti sono STR ubiquitari (molto densi in regioni subtelomeriche) che variano per slippage replicativo e permettono il <em>DNA fingerprinting<\/em>."}, {"id": "6.14", "module": 6, "type": "mc", "promptHtml": "Quale delle seguenti affermazioni sulle malattie da espansione di triplette è corretta?", "options": [{"key": "a", "labelHtml": "La Sindrome dell&#x27;X Fragile (CGG in 5&#x27; UTR) e la Distrofia Miotonica (CTG in 3&#x27; UTR) colpiscono regioni non codificanti."}, {"key": "b", "labelHtml": "La Corea di Huntington (CAG nel gene <em>HTT<\/em>) colpisce una regione codificante producendo un lungo tratto di poliglutamina (poly-Q) che forma aggregati tossici."}, {"key": "c", "labelHtml": "Nei neuroni adulti (fermi in G0) le triplette possono continuare ad espandersi nel tempo (paradosso dei neuroni post-mitotici)."}, {"key": "d", "labelHtml": "Esiste l&#x27;ipotesi che i peptidi poly-Q esposti via MHC-I stimolino anche un attacco immunitario citotossico contro i neuroni."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Tutte e quattro le affermazioni riassumono esattamente i concetti enfatizzati dal docente sulle malattie da espansione."}, {"id": "6.15", "module": 6, "type": "mc", "promptHtml": "I retrotrasposoni <strong>LINE-1<\/strong> umani:", "options": [{"key": "a", "labelHtml": "Sono sequenze di RNA prive di qualsiasi capacità di codificare proteine."}, {"key": "b", "labelHtml": "Si spostano esclusivamente tagliandosi fisicamente dal locus originario senza mai aumentare il numero di copie."}, {"key": "c", "labelHtml": "Possono retrotrasporre solo infettando i mitocondri tramite i canali TOM/TIM."}, {"key": "d", "labelHtml": "Sono completamente assenti nel genoma umano moderno."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "LINE-1 è un retrotrasposone <strong>autonomo<\/strong> (codifica ORF1p e ORF2p), opera con meccanismo <strong><em>copy-and-paste<\/em><\/strong> (amplificando le copie) sul DNA nucleare e costituisce il 17–20% del genoma umano (con ~ 100 copie ancora attive)."}, {"id": "6.16", "module": 6, "type": "mc", "promptHtml": "Come viene diagnosticato in clinica lo stato di Instabilità dei Microsatelliti (MSI-H) nei tumori?", "options": [{"key": "a", "labelHtml": "Tramite immunoistochimica (IHC) che rileva la perdita nucleare delle proteine MMR e tramite analisi PCR dei marcatori di Bethesda (≥ 40% dei loci con sdoppiamento dei picchi)."}, {"key": "b", "labelHtml": "Contando al microscopio ottico i filamenti intermedi di cheratina nel citoplasma."}, {"key": "c", "labelHtml": "Misurando i livelli ematici di peptide C e insulina a digiuno."}, {"key": "d", "labelHtml": "Sequenziando esclusivamente l&#x27;rRNA 28S dei ribosomi."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "IHC per proteine MMR (MLH1, MSH2, MSH6, PMS2) e profilo dei marcatori di Bethesda (≥ 40% instabili = MSI-H) sono i due pilastri diagnostici clinici."}, {"id": "6.17", "module": 6, "type": "open", "promptHtml": "Spiega la differenza tra trasposoni a DNA e retrotrasposoni (distinguendo HERV, LINE-1 e Alu) e descrivi la logica del meccanismo TPRT.", "options": [], "answer": null, "explanationHtml": "I <strong>trasposoni a DNA<\/strong> usano un meccanismo <em>cut-and-paste<\/em> (trasposasi, numero di copie invariato; oggi inattivi nell&#x27;uomo). I <strong>retrotrasposoni<\/strong> usano un meccanismo <em>copy-and-paste<\/em> tramite un intermedio a RNA e trascrittasi inversa, aumentando le copie: comprendono gli <strong>HERV<\/strong> (antichi retrovirus LTR fossili), i <strong>LINE-1<\/strong> (autonomi, codificano ORF1p e l&#x27;enzima ORF2p) e gli <strong>Alu/SINE<\/strong> (non autonomi, parassitano ORF2p di LINE-1). Nel meccanismo <strong>TPRT<\/strong>, ORF2p incide un singolo filamento del DNA bersaglio (A/T ricco), la coda poly-A dell&#x27;RNA si appaia alle timine usando il 3&#x27;-OH genomico come primer per retrotrascrivere sul posto il cDNA, poi si taglia il secondo filamento e la cellula ripara l&#x27;inserzione."}, {"id": "6.18", "module": 6, "type": "open", "promptHtml": "Confronta i due grandi meccanismi di riarrangiamento genomico mediati da sequenze ripetute: NAHR e FoSTeS.", "options": [], "answer": null, "explanationHtml": "La <strong>NAHR<\/strong> (<em>Non-Allelic Homologous Recombination<\/em>) avviene in mitosi o meiosi, <strong>richiede una rottura a doppio filamento (DSB)<\/strong> e una <strong>vasta omologia di sequenza (&gt;85-95%)<\/strong> tra copie ripetute dislocate (HERV, LINE, Alu): la via HR ripara il danno copiando dalla sequenza sfasata e genera grandi delezioni/duplicazioni/inversioni. Il modello <strong>FoSTeS<\/strong> (<em>Fork Stalling and Template Switching<\/em>) avviene invece <strong>solo in Fase S<\/strong>, <strong>non richiede alcun DSB<\/strong> e sfrutta <strong>microomologie di 2–5 basi<\/strong>: quando una forcella replicativa va in stallo, il filamento ritardato si stacca e invade fisicamente un&#x27;altra forcella vicina nello spazio 3D."}, {"id": "6.19", "module": 6, "type": "open", "promptHtml": "Descrivi cos&#x27;è lo <em>slippage replicativo<\/em> nei microsatelliti e spiega cosa succede nelle malattie da espansione di triplette (citando la Corea di Huntington e l&#x27;anticipazione genetica).", "options": [], "answer": null, "explanationHtml": "Durante la Fase S, su tratti ripetitivi (microsatelliti), la DNA polimerasi può rallentare: il filamento si dissocia momentaneamente e si riappaia sfasato creando un&#x27;ansa (<em>loop<\/em>). Se l&#x27;ansa è sul filamento nuovo si produce un&#x27;espansione, se sullo stampo una contrazione (normalmente corrette dal sistema MMR). Superata una soglia critica nascono patologie: in regioni non codificanti causano silenziamento o RNA tossico (X Fragile, Distrofia Miotonica); in regioni codificanti, come nella <strong>Corea di Huntington<\/strong> (&gt;36-40 triplette CAG in <em>HTT<\/em>), generano tratti di poliglutamina con aggregati tossici neuronali. L&#x27;<strong>anticipazione genetica<\/strong> è il progressivo allungamento delle triplette tra le generazioni, che anticipa e aggrava la malattia nei figli."}, {"id": "6.20", "module": 6, "type": "open", "promptHtml": "Spiega il paradosso clinico dei tumori colorettali MSI-H (Sindrome di Lynch o sporadici) rispetto ai tumori MSS e il razionale dell&#x27;immunoterapia anti-PD-1.", "options": [], "answer": null, "explanationHtml": "Nei tumori <strong>MSI-H<\/strong> la perdita del sistema MMR causa un fenotipo ipermutatore con migliaia di mutazioni frameshift. Sebbene siano molto mutati, hanno <strong>prognosi migliore e meno metastasi<\/strong> dei tumori stabili (MSS): le proteine aberranti generano infatti una valanga di <strong>neoantigeni<\/strong> (&quot;bandierine rosse&quot;) che attirano un massiccio infiltrato di linfociti T citotossici (TILs), trasformandoli in <strong>&quot;tumori caldi&quot;<\/strong>. Poiché le cellule tumorali tentano di spegnere i linfociti T usando il checkpoint <strong>PD-1/PD-L1<\/strong>, anticorpi <strong>anti-PD-1 (Pembrolizumab)<\/strong> rimuovono questo freno scatenando una potente eliminazione immunitaria del tumore."}, {"id": "7.1", "module": 7, "type": "vf", "promptHtml": "Un segnale cellulare (primo messaggero) può avere natura esclusivamente chimica, mai fisica.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Oltre ai segnali chimici (ormoni, neurotrasmettitori, ioni), esistono segnali <strong>fisici<\/strong> come luce (fotoni), pressione meccanica, temperatura e variazioni di voltaggio."}, {"id": "7.2", "module": 7, "type": "vf", "promptHtml": "I secondi messaggeri intracellulari (come cAMP, Ca<sup>2+<\/sup> e IP<sub>3<\/sub>) hanno la funzione di amplificare enormemente il segnale innescato dal legame di poche molecole extracellulari.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Il legame di una singola molecola al recettore attiva a cascata numerosi enzimi e secondi messaggeri, amplificando la risposta di ordini di grandezza."}, {"id": "7.3", "module": 7, "type": "vf", "promptHtml": "Nella segnalazione autocrina la cellula rilascia un ligando nel sangue affinché raggiunga organi situati a grande distanza.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Quella è la segnalazione <strong>endocrina<\/strong>. Nella segnalazione <strong>autocrina<\/strong> il ligando agisce su recettori presenti sulla <strong>stessa cellula<\/strong> che l&#x27;ha secreto (autoregolazione / feedback)."}, {"id": "7.4", "module": 7, "type": "vf", "promptHtml": "Nei progenitori adulti della prostata un circuito autocrino mantiene le cellule in quiescenza (G0); la perdita di questo freno con l&#x27;invecchiamento predispone a proliferazione aberrante e cancro.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "In condizioni basali il segnale autocrino induce <em>self-arrest<\/em>; un danno lo inattiva permettendo la rigenerazione, ma dopo i 60–65 anni il declino fisiologico di questo freno favorisce iperplasia e carcinoma prostatico."}, {"id": "7.5", "module": 7, "type": "vf", "promptHtml": "Nella segnalazione endocrina gli ormoni viaggiano nel sangue raggiungendo tutti i tessuti, ma evocano una risposta solo nelle cellule bersaglio dotate dello specifico recettore compatibile.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "La specificità della segnalazione endocrina non dipende dal percorso del sangue, ma dalla presenza o assenza del recettore complementare sulla cellula bersaglio."}, {"id": "7.6", "module": 7, "type": "vf", "promptHtml": "Gli ormoni peptidici e i neurotrasmettitori (ligandi idrofili) attraversano facilmente per diffusione passiva il doppio strato fosfolipidico legandosi a recettori nel nucleo.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Le molecole <strong>idrofile<\/strong> sono respinte dal core idrofobico della membrana plasmatica e devono legare <strong>recettori di membrana<\/strong> esposti all&#x27;esterno. A diffondere passivamente nella cellula sono i ligandi <strong>lipofili<\/strong> (ormoni steroidei e tiroidei)."}, {"id": "7.7", "module": 7, "type": "vf", "promptHtml": "I recettori accoppiati a proteine G (GPCR) attraversano la membrana con 7 domini ad α-elica e trasducono il segnale scambiando GDP con GTP sulla subunità α della proteina G.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Una volta legata al GTP, la subunità α si dissocia e attiva enzimi effettori come l&#x27;adenilato ciclasi (cAMP) o la fosfolipasi C (IP<sub>3<\/sub>/Ca<sup>2+<\/sup>)."}, {"id": "7.8", "module": 7, "type": "vf", "promptHtml": "Nella retina umana il segnale elettrico può saltare liberamente la fessura sinaptica tra fotorecettori e cellule bipolari senza bisogno di neurotrasmettitori chimici.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il segnale elettrico è velocissimo lungo la cellula, ma non salta gli spazi extracellulari vuoti: tra fotorecettori, cellule bipolari e cellule ganglionari la comunicazione attraversa la fessura sinaptica tramite rilascio paracrino di <strong>glutammato<\/strong>."}, {"id": "7.9", "module": 7, "type": "vf", "promptHtml": "Gli ormoni sessuali maschili (androgeni) sono prodotti esclusivamente nell&#x27;uomo e quelli femminili (estrogeni) esclusivamente nella donna.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Entrambi i sessi producono sia androgeni sia estrogeni ed esprimono entrambi i recettori; la differenza fisiologica risiede nei livelli circolanti e nell&#x27;anatomia dei tessuti bersaglio."}, {"id": "7.10", "module": 7, "type": "vf", "promptHtml": "La risposta cellulare mediata dai recettori intracellulari/nucleari (ormoni steroidei) è generalmente più lenta ma più duratura rispetto a quella dei canali ionotropici di membrana.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "I canali ionotropici agiscono in millisecondi aprendo un poro; i recettori nucleari modulano la trascrizione genica e la sintesi di nuove proteine, richiedendo ore o giorni ma producendo effetti prolungati."}, {"id": "7.11", "module": 7, "type": "mc", "promptHtml": "Le tre grandi superfamiglie di <strong>recettori di membrana<\/strong> per ligandi idrofili sono:", "options": [{"key": "a", "labelHtml": "Recettori-canale ionotropici (aprono/chiudono un poro ionico modificando il potenziale di membrana)."}, {"key": "b", "labelHtml": "Recettori accoppiati a enzimi / Tirosina-Chinasici (RTK, che dimerizzano e si autofosforilano su tirosine attivando vie MAPK/Akt)."}, {"key": "c", "labelHtml": "Recettori accoppiati a proteine G (GPCR a 7 eliche transmembrana, legati a proteine G eterotrimeriche)."}, {"key": "d", "labelHtml": "Tutte e tre rispondono a segnali che non possono attraversare autonomamente il doppio strato fosfolipidico."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Ionotropici, catalitici/RTK e GPCR sono le tre classi fondamentali di recettori di membrana per ligandi idrofili."}, {"id": "7.12", "module": 7, "type": "mc", "promptHtml": "Qual è la sequenza corretta di trasduzione del segnale che avviene nella <strong>retina<\/strong> durante la visione?", "options": [{"key": "a", "labelHtml": "Fotone → assorbimento diretto da parte dei mitocondri della corteccia cerebrale senza fotorecettori."}, {"key": "b", "labelHtml": "Fotone → ormoni steroidei nel sangue → ipofisi → corteccia visiva."}, {"key": "c", "labelHtml": "Fotone → apertura dei lisosomi retinici → degradazione del nervo ottico."}, {"key": "d", "labelHtml": "Fotone → fotorecettori (rodopsina/trasducina, segnale elettrico) → glutammato paracrino → cellule bipolari → cellule ganglionari → potenziale d&#x27;azione lungo l&#x27;assone mielinizzato (nodi di Ranvier) fino alla corteccia visiva."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "La fototrasduzione integra stimolo fisico (luce), segnale elettrico intracellulare, trasmissione chimica paracrina (glutammato) e conduzione saltatoria mielinizzata."}, {"id": "7.13", "module": 7, "type": "mc", "promptHtml": "Nell&#x27;asse endocrino ipotalamo–ipofisi–gonadi:", "options": [{"key": "a", "labelHtml": "L&#x27;ipotalamo rilascia GnRH verso l&#x27;ipofisi (ghiandola pituitaria)."}, {"key": "b", "labelHtml": "L&#x27;ipofisi secerne nel sangue le gonadotropine LH e FSH."}, {"key": "c", "labelHtml": "Nei testicoli le cellule di Leydig convertono il colesterolo in testosterone; nelle ovaie le cellule della teca e della granulosa lo convertono in estrogeni/estradiolo."}, {"key": "d", "labelHtml": "Gli ormoni steroidei prodotti viaggiano nel sangue fino agli organi bersaglio (es. epitelio prostatico, ghiandola mammaria, endometrio)."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Descrive l&#x27;intera cascata endocrina dall&#x27;ipotalamo agli organi bersaglio."}, {"id": "7.14", "module": 7, "type": "mc", "promptHtml": "Cosa accade quando un ormone steroideo (come testosterone o estradiolo) entra nella sua cellula bersaglio?", "options": [{"key": "a", "labelHtml": "Viene immediatamente distrutto dal proteasoma 26S perché insolubile in acqua."}, {"key": "b", "labelHtml": "Si lega ai ribosomi del RER per essere tradotto in un canale ionico."}, {"key": "c", "labelHtml": "Si lega al proprio recettore citosolico (AR o ER) facendogli staccare le chaperone inibitrici (HSP90), smaschera un segnale NLS ed entra nel nucleo agendo come fattore di trascrizione su sequenze HRE del DNA."}, {"key": "d", "labelHtml": "Forma legami peptidici con la tubulina per spingere i cromosomi in anafase."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "È il meccanismo classico dei recettori intracellulari/nucleari per ormoni lipofili."}, {"id": "7.15", "module": 7, "type": "mc", "promptHtml": "La segnalazione <strong>iuxtacrina<\/strong>:", "options": [{"key": "a", "labelHtml": "Richiede che il ligando viaggi per diversi metri attraverso il torrente circolatorio arterioso."}, {"key": "b", "labelHtml": "Avviene esclusivamente tra una cellula e se stessa senza mai coinvolgere cellule vicine."}, {"key": "c", "labelHtml": "Sfrutta solo ormoni lipofili derivati dal colesterolo prodotti dalla ghiandola pituitaria."}, {"key": "d", "labelHtml": "È impossibile nel tessuto cardiaco perché rallenterebbe la contrazione del miocardio."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "La segnalazione iuxtacrina avviene <strong>solo tra cellule fisicamente a contatto<\/strong> (ligando–recettore di membrana oppure <strong>gap junctions<\/strong>), ed è proprio ciò che permette la contrazione rapida e sincrona del miocardio!"}, {"id": "7.16", "module": 7, "type": "mc", "promptHtml": "Qual è il principale vantaggio della trasmissione elettrica tramite <em>gap junctions<\/em> rispetto a una sinapsi chimica paracrina?", "options": [{"key": "a", "labelHtml": "Il passaggio diretto di ioni attraverso i connessoni è istantaneo e sincronizzato senza ritardo sinaptico né diffusione di neurotrasmettitori."}, {"key": "b", "labelHtml": "Permette il trasferimento di interi cromosomi e ribosomi tra cellule adiacenti."}, {"key": "c", "labelHtml": "Consente di inviare segnali a organi lontani attraverso il sangue."}, {"key": "d", "labelHtml": "Blocca permanentemente il passaggio di Ca<sup>2+<\/sup> e cAMP tra cellule vicine."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "I connessoni (&lt;1000 Da) assicurano accoppiamento elettrico immediato (sincizio funzionale del cuore e della muscolatura liscia)."}, {"id": "7.17", "module": 7, "type": "open", "promptHtml": "Descrivi le quattro modalità spaziali della comunicazione cellulare (autocrina, iuxtacrina, paracrina, endocrina) facendo un esempio fisiologico per ciascuna.", "options": [], "answer": null, "explanationHtml": "1) <strong>Autocrina<\/strong> (stessa cellula): il ligando agisce su recettori della stessa cellula che l&#x27;ha prodotto (es. progenitori prostatici che si mantengono in G0 tramite un freno autocrino).<br>2) <strong>Iuxtacrina<\/strong> (contatto diretto): tramite proteine di membrana a contatto o canali <em>gap junctions<\/em> (es. accoppiamento elettrico sincrono nel miocardio).<br>3) <strong>Paracrina<\/strong> (breve/media distanza nel liquido interstiziale locale): il segnale diffonde verso cellule vicine (es. rilascio di glutammato nella fessura sinaptica retinica).<br>4) <strong>Endocrina<\/strong> (lunga distanza): ghiandole endocrine rilasciano ormoni nel <strong>sangue<\/strong>, che raggiungono l&#x27;intero organismo ma agiscono solo sulle cellule dotate dello specifico recettore (es. testosterone/estrogeni dall&#x27;asse ipofisi–gonadi)."}, {"id": "7.18", "module": 7, "type": "open", "promptHtml": "Spiega perché la natura chimica di un ligando (idrofilo vs lipofilo) determina la posizione del suo recettore e la velocità della risposta cellulare.", "options": [], "answer": null, "explanationHtml": "I ligandi <strong>idrofili<\/strong> (peptidi, proteine, neurotrasmettitori) non possono attraversare il core idrofobico del doppio strato lipidico: devono quindi legare <strong>recettori di membrana<\/strong> (ionotropici, RTK o GPCR), attivando risposte rapide (da millisecondi a minuti) tramite apertura di canali, fosforilazioni o secondi messaggeri (cAMP, Ca<sup>2+<\/sup>). I ligandi <strong>lipofili<\/strong> (ormoni steroidei e tiroidei) diffondono invece <strong>passivamente<\/strong> attraverso la membrana e legano <strong>recettori intracellulari/nucleari<\/strong>: attivano risposte più lente (ore/giorni) ma durature perché regolano direttamente la trascrizione genica nel nucleo."}, {"id": "7.19", "module": 7, "type": "open", "promptHtml": "Descrivi passo-passo il percorso di un ormone steroideo (come il testosterone) dall&#x27;asse ipotalamo–ipofisi–gonadi fino all&#x27;attivazione della trascrizione nel nucleo della cellula bersaglio.", "options": [], "answer": null, "explanationHtml": "L&#x27;<strong>ipotalamo<\/strong> rilascia GnRH verso l&#x27;<strong>ipofisi<\/strong>, che secerne nel sangue <strong>LH e FSH<\/strong>. Nei testicoli questi stimolano le <strong>cellule di Leydig<\/strong> a convertire il colesterolo in <strong>testosterone<\/strong> (nelle ovaie le cellule della teca/granulosa producono estrogeni). Il testosterone viaggia nel sangue, diffonde passivamente nella cellula bersaglio (es. prostata) e lega il proprio recettore citosolico (<strong>AR<\/strong>), liberandolo dalle chaperone inibitrici (<strong>HSP90<\/strong>). Il cambio conformazionale <strong>smaschera una sequenza NLS<\/strong>: il complesso entra nel nucleo attraverso i pori nucleari e lega sequenze consenso <strong>HRE<\/strong> sul DNA, funzionando direttamente come fattore di trascrizione."}, {"id": "7.20", "module": 7, "type": "open", "promptHtml": "Spiega come la retina integra segnali fisici, elettrici e chimici nella fototrasduzione e quali sono i vantaggi complementari del linguaggio elettrico e di quello chimico nel sistema nervoso.", "options": [], "answer": null, "explanationHtml": "Nella retina il fotone (segnale fisico) colpisce la <strong>rodopsina<\/strong> nei fotorecettori attivando la proteina G trasducina e chiudendo i canali Na<sup>+<\/sup>, generando un&#x27;iperpolarizzazione (<strong>segnale elettrico<\/strong>). Alla sinapsi questa variazione modula il rilascio paracrino di <strong>glutammato<\/strong> (<strong>segnale chimico<\/strong>) verso le cellule bipolari, che generano un segnale elettrico trasmesso (ancora via glutammato) alle cellule ganglionari; queste lanciano un potenziale d&#x27;azione velocissimo lungo gli assoni mielinizzati (conduzione saltatoria ai <strong>nodi di Ranvier<\/strong>) fino alla corteccia visiva. Il linguaggio <strong>elettrico<\/strong> è ultra-rapido ma non supera fessure vuote; quello <strong>chimico<\/strong> supera la fessura sinaptica ed è finemente modulabile."}, {"id": "8.1", "module": 8, "type": "vf", "promptHtml": "I mitocondri possiedono un proprio DNA circolare (mtDNA) perché derivano evolutivamente da antichi batteri aerobi inglobati per endosimbiosi.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "La teoria endosimbiontica spiega sia la doppia membrana sia il piccolo genoma circolare privo di istoni e introni."}, {"id": "8.2", "module": 8, "type": "vf", "promptHtml": "I globuli rossi maturi contengono migliaia di mitocondri per poter trasportare efficacemente l&#x27;ossigeno nel sangue.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "I globuli rossi maturi hanno <strong>0 mitocondri<\/strong> (oltre a non avere il nucleo): servono a trasportare O<sub>2<\/sub> ai tessuti senza consumarlo lungo il tragitto!"}, {"id": "8.3", "module": 8, "type": "vf", "promptHtml": "I mitocondri umani vengono ereditati per metà dal padre (spermatozoo) e per metà dalla madre (ovocita).", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "L&#x27;ereditarietà mitocondriale è <strong>esclusivamente materna<\/strong>: i mitocondri dello spermatozoo vengono eliminati e tutti i mitocondri dell&#x27;individuo derivano dall&#x27;ovocita."}, {"id": "8.4", "module": 8, "type": "vf", "promptHtml": "Il DNA mitocondriale (mtDNA) codifica tutte le ~1.500 proteine necessarie al funzionamento dell&#x27;organello, rendendo il mitocondrio completamente indipendente dal nucleo.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il mtDNA (16.5 kb, 37 geni) codifica solo <strong>13 proteine<\/strong> respiratorie (più 22 tRNA e 2 rRNA). Le restanti <strong>~ 1.500 proteine<\/strong> sono codificate dal DNA nucleare, tradotte nel citosol e importate nei mitocondri attraverso i complessi <strong>TOM e TIM<\/strong>."}, {"id": "8.5", "module": 8, "type": "vf", "promptHtml": "Il Complesso II della catena respiratoria è l&#x27;unico complesso i cui componenti sono codificati al 100% dal DNA nucleare.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "Le 13 subunità codificate dal mtDNA sono distribuite su Complessi I, III, IV e V (ATP sintasi), mentre il Complesso II è interamente nucleare: questo crea un legame simbiotico inscindibile tra nucleo e mitocondrio."}, {"id": "8.6", "module": 8, "type": "vf", "promptHtml": "Il DNA mitocondriale si replica soltanto durante la fase S del ciclo cellulare, esattamente in sincronia con la duplicazione del DNA nucleare.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Il mtDNA si replica in modo <strong>indipendente dal ciclo cellulare<\/strong> (e in maniera asincrona tramite DNA Pol γ): un neurone post-mitotico in G0 rinnova le sue molecole di mtDNA circa 3.000 volte nel corso della vita."}, {"id": "8.7", "module": 8, "type": "vf", "promptHtml": "La glicolisi avviene nel citosol in modo anaerobico e produce una resa netta di sole 2 molecole di ATP per glucosio, mentre la respirazione completa nel mitocondrio arriva a 36–38 ATP.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "La grande maggioranza dell&#x27;ATP (32–34 molecole) nasce dalla fosforilazione ossidativa sulle creste mitocondriali."}, {"id": "8.8", "module": 8, "type": "vf", "promptHtml": "Durante l&#x27;apoptosi mitocondriale, il rilascio di citocromo c nel citosol attiva le caspasi provocando la rottura violenta della cellula e una forte infiammazione tissutale.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "La rottura violenta con infiammazione è la <strong>necrosi<\/strong>. L&#x27;<strong>apoptosi<\/strong> è uno smantellamento ordinato e <strong>pulito, privo di infiammazione<\/strong>."}, {"id": "8.9", "module": 8, "type": "vf", "promptHtml": "Il genoma mitocondriale accumula mutazioni con una frequenza 10–200 volte superiore rispetto al DNA nucleare a causa dell&#x27;assenza di istoni protettivi e della vicinanza ai radicali liberi (ROS).", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Vero", "explanationHtml": "A ciò contribuisce anche la lunga esposizione di un singolo filamento durante la replicazione asincrona e sistemi di riparazione meno completi rispetto al nucleo."}, {"id": "8.10", "module": 8, "type": "vf", "promptHtml": "La fusione mitocondriale (MFN1/MFN2 e OPA1) serve a frammentare i mitocondri danneggiati per isolarli e mandarli in mitofagia.", "options": [{"key": "Vero", "labelHtml": "Vero"}, {"key": "Falso", "labelHtml": "Falso"}], "answer": "Falso", "explanationHtml": "Ad isolare le parti danneggiate per la mitofagia (e dividere i mitocondri in mitosi) è la <strong>fissione<\/strong> (mediata da ER + <strong>DRP1<\/strong>). La <strong>fusione<\/strong> unisce invece più mitocondri in rete per mescolare/diluire mutazioni di mtDNA con copie sane e massimizzare la produzione di ATP."}, {"id": "8.11", "module": 8, "type": "mc", "promptHtml": "Le tre funzioni fisiologiche cardinali del mitocondrio comprendono:", "options": [{"key": "a", "labelHtml": "Produzione di ATP attraverso la fosforilazione ossidativa."}, {"key": "b", "labelHtml": "Regolazione dell&#x27;omeostasi dello ione calcio (Ca<sup>2+<\/sup>), fungendo (con il reticolo endoplasmatico) da serbatoio-tampone per evitare citotossicità."}, {"key": "c", "labelHtml": "Regolazione della morte cellulare programmata (apoptosi intrinseca) tramite rilascio controllato di citocromo c."}, {"key": "d", "labelHtml": "Adattamento del proprio numero alle richieste metaboliche del tessuto (es. migliaia in neuroni e muscoli, zero nei globuli rossi)."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "ATP, omeostasi del Ca<sup>2+<\/sup> e apoptosi sono le tre grandi funzioni del mitocondrio."}, {"id": "8.12", "module": 8, "type": "mc", "promptHtml": "Perché la mancanza di ossigeno (O<sub>2<\/sub>) blocca rapidamente il cervello e porta alla morte?", "options": [{"key": "a", "labelHtml": "Perché l&#x27;O<sub>2<\/sub> è necessario per svolgere la glicolisi nel citosol."}, {"key": "b", "labelHtml": "Perché senza O<sub>2<\/sub> si blocca immediatamente lo splicing degli introni del mtDNA."}, {"key": "c", "labelHtml": "Perché l&#x27;O<sub>2<\/sub> è l&#x27;accettore finale di elettroni al Complesso IV della catena respiratoria: senza ossigeno l&#x27;intera catena si arresta e la cellula crolla da 38 a 2 ATP per glucosio."}, {"key": "d", "labelHtml": "Perché l&#x27;O<sub>2<\/sub> costituisce il legame fosfodiestere degli acidi nucleici."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "c", "explanationHtml": "Senza l&#x27;accettore finale O<sub>2<\/sub> (che forma H<sub>2<\/sub>O), il flusso di elettroni si blocca all&#x27;istante azzerando la fosforilazione ossidativa; il cervello, altissimo consumatore di ATP, si ferma in pochissimi minuti."}, {"id": "8.13", "module": 8, "type": "mc", "promptHtml": "Che cosa dimostrano gli esperimenti con i <strong>cibridi<\/strong> (cellule svuotate di mtDNA tramite bromuro di etidio, ρ<sup>0<\/sup>, ripopolate con mitocondri provenienti da cellule diverse a parità di identico nucleo)?", "options": [{"key": "a", "labelHtml": "Che il mtDNA non ha alcun effetto sulla risposta delle cellule tumorali ai farmaci."}, {"key": "b", "labelHtml": "Che i mitocondri possono trasformarsi spontaneamente in lisosomi."}, {"key": "c", "labelHtml": "Che il nucleo cellulare è completamente inutile per la sopravvivenza cellulare."}, {"key": "d", "labelHtml": "Che la sensibilità o resistenza alle terapie ormonali (es. Tamoxifen) segue i mitocondri trapiantati, provando il ruolo causale del contenuto di mtDNA nella risposta terapeutica."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "d", "explanationHtml": "Mantenendo fisso il nucleo e scambiando solo i mitocondri, cambia il fenotipo di resistenza farmacologica: è la prova causale del ruolo del numero di copie di mtDNA."}, {"id": "8.14", "module": 8, "type": "mc", "promptHtml": "Nell&#x27;<strong>Effetto Warburg<\/strong>, molte cellule tumorali producono energia affidandosi soprattutto alla glicolisi (2 ATP) pur in presenza di ossigeno. Qual è la logica biologica di questo paradosso?", "options": [{"key": "a", "labelHtml": "Dirottare scheletri carboniosi del glucosio verso la sintesi rapida di nuovi mattoni cellulari (nucleotidi, lipidi, amminoacidi) per proliferare."}, {"key": "b", "labelHtml": "L&#x27;accumulo intracellulare di <strong>NADH<\/strong> inibisce la fosfatasi oncosoppressore <strong>PTEN<\/strong>, mantenendo permanentemente attive le vie di sopravvivenza e crescita."}, {"key": "c", "labelHtml": "Ridurre la dipendenza dalla catena respiratoria mitocondriale e dall&#x27;apoptosi da essa controllata."}, {"key": "d", "labelHtml": "Produrre lattato e metaboliti vantaggiosi per il microambiente tumorale."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "e", "explanationHtml": "Il tumore sacrifica la resa in ATP per ottenere mattoni biosintetici e un potente vantaggio segnalatorio (inibizione di PTEN da parte del NADH)."}, {"id": "8.15", "module": 8, "type": "mc", "promptHtml": "Riguardo alla struttura del DNA mitocondriale (mtDNA):", "options": [{"key": "a", "labelHtml": "È una molecola lineare lunga 3 miliardi di coppie di basi avvolta attorno a istoni H2A, H2B, H3 e H4."}, {"key": "b", "labelHtml": "È ricco di introni lunghissimi che subiscono splicing alternativo tramite spliceosoma."}, {"key": "c", "labelHtml": "È presente in una sola coppia di cromosomi omologhi per cellula."}, {"key": "d", "labelHtml": "Viene ripartito in modo rigidamente simmetrico durante la mitosi grazie al fuso mitotico e ai cinetocori."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "f", "explanationHtml": "Il mtDNA è <strong>circolare<\/strong> (16.5 kb), <strong>privo di istoni<\/strong> (stabilizzato da TFAM) e <strong>privo di introni<\/strong>, presente in <strong>1.000–10.000 copie per cellula<\/strong> e ripartito <strong>casualmente<\/strong> in mitosi."}, {"id": "8.16", "module": 8, "type": "mc", "promptHtml": "Come coordina la cellula la <strong>biogenesi mitocondriale<\/strong> (costruzione di nuovi mitocondri) in risposta a esercizio fisico di resistenza o freddo?", "options": [{"key": "a", "labelHtml": "L&#x27;aumento del Ca<sup>2+<\/sup> attiva chinasi e il coattivatore maestro <strong>PGC-1α<\/strong>, che accende i fattori nucleari <strong>NRF1 e NRF2<\/strong> coordinando la sintesi sia di TFAM (mtDNA) sia delle proteine nucleari mitocondriali."}, {"key": "b", "labelHtml": "Degradando la proteina Rb per indurre la meiosi nelle fibre muscolari."}, {"key": "c", "labelHtml": "Bloccando i traslocatori TOM e TIM sulla membrana mitocondriale."}, {"key": "d", "labelHtml": "Attivando l&#x27;apoptosoma e le caspasi per raddoppiare le creste mitocondriali."}, {"key": "e", "labelHtml": "Tutte vere."}, {"key": "f", "labelHtml": "Tutte false."}], "answer": "a", "explanationHtml": "L&#x27;asse Ca<sup>2+<\/sup> → PGC-1α → NRF1/2 → TFAM + proteine nucleari sincronizza i due genomi (nucleare e mitocondriale) durante la biogenesi."}, {"id": "8.17", "module": 8, "type": "open", "promptHtml": "Descrivi la struttura del mitocondrio e del suo genoma (mtDNA), spiegando come entrano nell&#x27;organello le proteine codificate dal DNA nucleare.", "options": [], "answer": null, "explanationHtml": "Il mitocondrio (origine endosimbiontica batterica, eredità solo materna) presenta una <strong>membrana esterna<\/strong> permeabile (porine) e una <strong>membrana interna<\/strong> selettiva ripiegata in <strong>creste<\/strong> per aumentare la superficie della catena respiratoria. Il suo genoma (<strong>mtDNA<\/strong>) è un anello circolare di 16.5 kb privo di introni e istoni (stabilizzato da <strong>TFAM<\/strong>), presente in 1.000-10.000 copie/cellula, con soli <strong>37 geni<\/strong> (22 tRNA, 2 rRNA, 13 subunità respiratorie) e una regione regolatrice <strong>D-loop<\/strong>. Le restanti <strong>~ 1.500 proteine<\/strong> sono codificate nel nucleo, tradotte su ribosomi liberi nel citosol e importate srotolate attraverso i complessi traslocatori <strong>TOM<\/strong> (membrana esterna) e <strong>TIM<\/strong> (interna), per poi ripiegarsi nella matrice."}, {"id": "8.18", "module": 8, "type": "open", "promptHtml": "Descrivi le tappe principali della respirazione cellulare spiegando come la catena respiratoria produce ATP e perché la mancanza di ossigeno è rapidamente letale.", "options": [], "answer": null, "explanationHtml": "1) <strong>Glicolisi<\/strong> (citosol, anaerobica): glucosio → 2 piruvato + <strong>2 ATP<\/strong> + 2 NADH.<br>2) <strong>Decarbossilazione ossidativa + Ciclo di Krebs<\/strong> (matrice): ossidano il piruvato ad Acetil-CoA e CO<sub>2<\/sub>, caricando elettroni ad alta energia su <strong>NADH<\/strong> e <strong>FADH<sub>2<\/sub><\/strong> (+ 2 GTP).<br>3) <strong>Catena respiratoria e Fosforilazione ossidativa<\/strong> (creste): gli elettroni ceduti da NADH (Complesso I) e FADH<sub>2<\/sub> (Complesso II) percorrono i Complessi III e IV (via Ubichinone e Citocromo c) pompando protoni <strong>H<sup>+<\/sup><\/strong> nello spazio intermembrana (&quot;caricando una molla&quot;). Gli H<sup>+<\/sup> rientrano attraverso il Complesso V (<strong>ATP Sintasi<\/strong>) producendo <strong>32–34 ATP<\/strong> (totale 36–38 ATP). L&#x27;<strong>O<sub>2<\/sub><\/strong> è l&#x27;accettore finale di elettroni al Complesso IV: senza ossigeno la catena si arresta all&#x27;istante e la resa crolla da 38 a 2 ATP, mandando in blocco il cervello."}, {"id": "8.19", "module": 8, "type": "open", "promptHtml": "Descrivi il meccanismo dell&#x27;apoptosi mitocondriale (via intrinseca), spiegando la metafora dello scorpione per le caspasi e la differenza rispetto alla necrosi.", "options": [], "answer": null, "explanationHtml": "Di fronte a danni gravi, segnali pro-apoptotici aprono pori sulla membrana mitocondriale esterna liberando <strong>citocromo c<\/strong> nel citosol. Questo interrompe la catena respiratoria e promuove l&#x27;assemblaggio dell&#x27;<strong>apoptosoma<\/strong>, che taglia e attiva le <strong>caspasi<\/strong>. Le caspasi sono proteasi latenti tenute inattive da una coda autoinibitoria: attivarle equivale a <strong>&quot;tagliare la coda allo scorpione&quot;<\/strong> che bloccava il pungiglione. Le caspasi smantellano ordinatamente citoscheletro e DNA impacchettando la cellula in vescicole pulite eliminate senza <strong>infiammazione<\/strong>, al contrario della <strong>necrosi<\/strong> traumatica che rompe la cellula disperdendo detriti infiammatori."}, {"id": "8.20", "module": 8, "type": "open", "promptHtml": "Spiega cosa sono eteroplasmia, effetto Warburg, NUMTs e come fusione, fissione e mitofagia mantengono sana la rete mitocondriale.", "options": [], "answer": null, "explanationHtml": "L&#x27;<strong>eteroplasmia<\/strong> è la coesistenza nella stessa cellula di molecole di mtDNA sane e mutate. Nell&#x27;<strong>effetto Warburg<\/strong>, i tumori scelgono la glicolisi (2 ATP) anche con O<sub>2<\/sub> per produrre mattoni biosintetici e accumulare <strong>NADH<\/strong>, che inibisce l&#x27;oncosoppressore <strong>PTEN<\/strong>. I <strong>NUMTs<\/strong> sono frammenti di mtDNA che si integrano somaticamente nel DNA nucleare tumorale comportandosi da elementi mutageni. Per preservare la rete mitocondriale, la <strong>fusione<\/strong> (<strong>MFN1/2<\/strong> est., <strong>OPA1<\/strong> int.) unisce mitocondri per diluire mutazioni di mtDNA e ottimizzare l&#x27;ATP; la <strong>fissione<\/strong> (ER + <strong>DRP1<\/strong>) divide i mitocondri per la mitosi o isola le porzioni guaste, che vengono poi smaltite e riciclate nei lisosomi tramite <strong>mitofagia<\/strong> (squilibri causano neuropatie come <em>Charcot-Marie-Tooth 2A<\/em>, <em>Atrofia Ottica Dominante<\/em>, <em>Parkinson<\/em> e metastasi)."}];
+
+    const MODULE_MAP = Object.fromEntries(MODULES.map(m => [m.id, m]));
+    const TYPE_LABELS = {
+      vf: "Vero / Falso",
+      mc: "Scelta Multipla",
+      open: "Domanda Aperta"
+    };
+    const STORAGE_KEY = "quiz_fisiologia_prefs_v1";
+
+    // ==================== STATE ====================
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          modules: Array.from(state.selectedModules),
+          types: Array.from(state.selectedTypes)
+        }));
+      } catch {
+        // Ignore storage quota / private mode issues
+      }
+    }
+
+    const saved = loadPrefs();
+    const state = {
+      selectedModules: new Set(
+        saved && Array.isArray(saved.modules)
+          ? saved.modules.filter(id => MODULE_MAP[id])
+          : MODULES.map(m => m.id)
+      ),
+      selectedTypes: new Set(
+        saved && Array.isArray(saved.types)
+          ? saved.types.filter(t => ["vf", "mc", "open"].includes(t))
+          : ["vf", "mc"]
+      ),
+      deck: [],
+      index: 0,
+      answeredCurrent: false,
+      openRevealed: false,
+      history: [],
+      reviewFilter: "all"
+    };
+
+    // ==================== HELPERS ====================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showScreen(name) {
+      ["setup", "quiz", "summary"].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.toggle("hidden", s !== name);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function getFilteredPool() {
+      return QUESTIONS.filter(q =>
+        state.selectedModules.has(q.module) && state.selectedTypes.has(q.type)
+      );
+    }
+
+    // ==================== SETUP SCREEN ====================
+    function renderSetup() {
+      savePrefs();
+
+      ["vf", "mc", "open"].forEach(t => {
+        const pill = document.querySelector(`.type-pill[data-type="${t}"]`);
+        pill.classList.toggle("active", state.selectedTypes.has(t));
+        const totalOfType = QUESTIONS.filter(q => q.type === t).length;
+        document.getElementById(`count-${t}`).textContent = `(${totalOfType})`;
+      });
+
+      const grid = document.getElementById("module-grid");
+      grid.innerHTML = "";
+      MODULES.forEach(mod => {
+        const count = QUESTIONS.filter(
+          q => q.module === mod.id && state.selectedTypes.has(q.type)
+        ).length;
+        const selected = state.selectedModules.has(mod.id);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `module-card${selected ? " selected" : ""}`;
+        card.setAttribute("aria-pressed", String(selected));
+        card.innerHTML = `
+          <span class="checkbox-box" aria-hidden="true">✓</span>
+          <div class="module-info">
+            <div class="module-top">
+              <span class="module-num">Modulo ${mod.id}</span>
+              <span class="module-count">${count} ${count === 1 ? "domanda" : "domande"}</span>
+            </div>
+            <div class="module-title">${mod.title}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          if (state.selectedModules.has(mod.id)) {
+            state.selectedModules.delete(mod.id);
+          } else {
+            state.selectedModules.add(mod.id);
+          }
+          renderSetup();
+        });
+        grid.appendChild(card);
+      });
+
+      const pool = getFilteredPool();
+      const modCount = state.selectedModules.size;
+      const metaEl = document.getElementById("start-meta");
+      const startBtn = document.getElementById("btn-start");
+
+      if (pool.length === 0) {
+        metaEl.innerHTML = "Seleziona almeno un modulo e una tipologia.";
+        startBtn.disabled = true;
+        startBtn.textContent = "Inizia test →";
+      } else {
+        const modText = modCount === MODULES.length
+          ? "Tutti gli 8 moduli"
+          : `${modCount} ${modCount === 1 ? "modulo" : "moduli"}`;
+        metaEl.innerHTML = `<strong>${modText}</strong> · <strong>${pool.length}</strong> ${pool.length === 1 ? "domanda" : "domande"} in ordine casuale`;
+        startBtn.disabled = false;
+        startBtn.textContent = `Inizia test (${pool.length}) →`;
+      }
+    }
+
+    // ==================== QUIZ LOGIC ====================
+    function startQuiz(customDeck = null) {
+      const source = customDeck || getFilteredPool();
+      if (!source.length) return;
+
+      state.deck = shuffle(source);
+      state.index = 0;
+      state.history = [];
+      state.answeredCurrent = false;
+      state.openRevealed = false;
+
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    function updateQuizHeader() {
+      const total = state.deck.length;
+      const currentNum = Math.min(state.index + 1, total);
+      const okCount = state.history.filter(h => h.isCorrect).length;
+      const errCount = state.history.length - okCount;
+
+      document.getElementById("quiz-progress-label").textContent =
+        `${currentNum} / ${total}`;
+      document.getElementById("live-ok").textContent = `✓ ${okCount}`;
+      document.getElementById("live-err").textContent = `✗ ${errCount}`;
+
+      const completed = state.history.length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.index];
+      state.answeredCurrent = false;
+      state.openRevealed = false;
+      updateQuizHeader();
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      const mod = MODULE_MAP[q.module];
+      document.getElementById("q-module-badge").textContent = `Modulo ${mod.id}`;
+      document.getElementById("q-module-badge").title = mod.title;
+      document.getElementById("q-type-badge").textContent = TYPE_LABELS[q.type];
+      document.getElementById("q-id-label").textContent = `#${q.id}`;
+      document.getElementById("q-prompt").innerHTML = q.promptHtml;
+
+      const optionsEl = document.getElementById("q-options");
+      const openArea = document.getElementById("q-open-area");
+      const feedbackBox = document.getElementById("feedback-box");
+      const openGradeRow = document.getElementById("open-grade-row");
+      const nextBtn = document.getElementById("btn-next");
+      const footerEl = document.getElementById("quiz-footer");
+      const hintEl = document.getElementById("shortcut-hint");
+
+      optionsEl.innerHTML = "";
+      feedbackBox.classList.add("hidden");
+      feedbackBox.className = "feedback-box hidden";
+      openGradeRow.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      footerEl.classList.add("is-empty");
+
+      if (q.type === "vf" || q.type === "mc") {
+        openArea.classList.add("hidden");
+        optionsEl.className = q.type === "vf" ? "options-vf" : "options-mc";
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.key = opt.key;
+          const badgeChar = q.type === "vf" ? (idx === 0 ? "V" : "F") : opt.key;
+          btn.innerHTML = `
+            <span class="opt-key">${badgeChar}</span>
+            <span class="opt-label">${opt.labelHtml}</span>
+            <span class="opt-status" aria-hidden="true"></span>
+          `;
+          btn.addEventListener("click", () => handleChoiceAnswer(opt.key));
+          optionsEl.appendChild(btn);
+        });
+
+        hintEl.innerHTML = q.type === "vf"
+          ? 'Tastiera: <kbd>V</kbd> Vero · <kbd>F</kbd> Falso'
+          : 'Tastiera: <kbd>A</kbd>–<kbd>F</kbd> per rispondere';
+      } else {
+        optionsEl.className = "hidden";
+        openArea.classList.remove("hidden");
+        const textarea = document.getElementById("open-input");
+        textarea.value = "";
+        textarea.disabled = false;
+        document.getElementById("btn-reveal-open").classList.remove("hidden");
+        hintEl.innerHTML = "Pensa o scrivi i punti chiave, poi rivela la soluzione.";
+      }
+    }
+
+    function handleChoiceAnswer(chosenKey) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.deck[state.index];
+      const isCorrect = chosenKey === q.answer;
+      state.history.push({ question: q, userAnswer: chosenKey, isCorrect });
+      updateQuizHeader();
+
+      const buttons = document.querySelectorAll("#q-options .opt-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const k = btn.dataset.key;
+        const statusEl = btn.querySelector(".opt-status");
+        if (k === q.answer) {
+          btn.classList.add("is-correct");
+          statusEl.textContent = "✓";
+        } else if (k === chosenKey && !isCorrect) {
+          btn.classList.add("is-wrong");
+          statusEl.textContent = "✗";
+        } else {
+          btn.classList.add("is-dimmed");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackText = document.getElementById("feedback-text");
+
+      feedbackBox.className = `feedback-box ${isCorrect ? "ok" : "err"}`;
+      if (isCorrect) {
+        feedbackTitle.textContent = "✓ Risposta corretta!";
+      } else {
+        const answerLabel = q.type === "vf" ? q.answer : q.answer.toUpperCase();
+        feedbackTitle.textContent = `✗ Risposta errata — corretta: ${answerLabel}`;
+      }
+      feedbackText.innerHTML = q.explanationHtml;
+      feedbackBox.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("btn-next");
+      const isLast = state.index === state.deck.length - 1;
+      nextBtn.textContent = isLast ? "Vedi riepilogo finale →" : "Prossima domanda →";
+      nextBtn.classList.remove("hidden");
+      document.getElementById("quiz-footer").classList.remove("is-empty");
+      document.getElementById("shortcut-hint").innerHTML = 'Premi <kbd>Invio</kbd> o <kbd>Spazio</kbd> per continuare';
+
+      // On mobile screens, smoothly scroll feedback into view if below the fold
+      if (window.innerWidth <= 640) {
+        requestAnimationFrame(() => {
+          feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+    }
+
+    function handleRevealOpen() {
+      if (state.openRevealed) return;
+      state.openRevealed = true;
+      const q = state.deck[state.index];
+
+      document.getElementById("open-input").disabled = true;
+      document.getElementById("btn-reveal-open").classList.add("hidden");
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box neutral";
+      document.getElementById("feedback-title").textContent = "Soluzione di riferimento";
+      document.getElementById("feedback-text").innerHTML = q.explanationHtml;
+      document.getElementById("open-grade-row").classList.remove("hidden");
+      feedbackBox.classList.remove("hidden");
+      document.getElementById("shortcut-hint").innerHTML = "Valuta la tua risposta per registrare il risultato.";
+
+      if (window.innerWidth <= 640) {
+        requestAnimationFrame(() => {
+          feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+    }
+
+    function handleGradeOpen(isCorrect) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      const q = state.deck[state.index];
+      const typed = document.getElementById("open-input").value.trim();
+
+      state.history.push({
+        question: q,
+        userAnswer: typed || (isCorrect ? "Autovalutazione: corretta" : "Autovalutazione: da ripassare"),
+        isCorrect
+      });
+      updateQuizHeader();
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = `feedback-box ${isCorrect ? "ok" : "err"}`;
+      document.getElementById("feedback-title").textContent = isCorrect
+        ? "✓ Segnata come corretta"
+        : "✗ Segnata da ripassare";
+      document.getElementById("open-grade-row").classList.add("hidden");
+
+      const nextBtn = document.getElementById("btn-next");
+      const isLast = state.index === state.deck.length - 1;
+      nextBtn.textContent = isLast ? "Vedi riepilogo finale →" : "Prossima domanda →";
+      nextBtn.classList.remove("hidden");
+      document.getElementById("quiz-footer").classList.remove("is-empty");
+      document.getElementById("shortcut-hint").innerHTML = 'Premi <kbd>Invio</kbd> per continuare';
+    }
+
+    function goNextQuestion() {
+      if (!state.answeredCurrent) return;
+      if (state.index < state.deck.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        openSummary(true);
+      }
+    }
+
+    function handleExitQuiz() {
+      if (state.history.length === 0) {
+        showScreen("setup");
+        renderSetup();
+      } else {
+        openSummary(false);
+      }
+    }
+
+    // ==================== SUMMARY SCREEN ====================
+    function openSummary(completedAll) {
+      showScreen("summary");
+      const total = state.history.length;
+      const okCount = state.history.filter(h => h.isCorrect).length;
+      const errCount = total - okCount;
+      const pct = total > 0 ? Math.round((okCount / total) * 100) : 0;
+
+      document.getElementById("summary-eyebrow").textContent = completedAll
+        ? "Test completato!"
+        : "Sessione terminata";
+      document.getElementById("summary-pct").textContent = `${pct}%`;
+      document.getElementById("summary-sub").textContent = completedAll
+        ? `Hai risposto a tutte le ${total} domande disponibili.`
+        : `Hai completato ${total} su ${state.deck.length} domande selezionate.`;
+
+      document.getElementById("sum-total").textContent = total;
+      document.getElementById("sum-ok").textContent = okCount;
+      document.getElementById("sum-err").textContent = errCount;
+
+      const retryErrBtn = document.getElementById("btn-retry-errors");
+      if (errCount > 0) {
+        retryErrBtn.textContent = `Ripassa solo gli errori (${errCount}) →`;
+        retryErrBtn.classList.remove("hidden");
+      } else {
+        retryErrBtn.classList.add("hidden");
+      }
+
+      const byMod = new Map();
+      state.history.forEach(h => {
+        const m = h.question.module;
+        if (!byMod.has(m)) byMod.set(m, { ok: 0, total: 0 });
+        const entry = byMod.get(m);
+        entry.total++;
+        if (h.isCorrect) entry.ok++;
+      });
+
+      const breakdownEl = document.getElementById("mod-breakdown");
+      breakdownEl.innerHTML = "";
+      Array.from(byMod.entries())
+        .sort((a, b) => a[0] - b[0])
+        .forEach(([modId, stats]) => {
+          const mod = MODULE_MAP[modId];
+          const p = Math.round((stats.ok / stats.total) * 100);
+          const row = document.createElement("div");
+          row.className = "mod-stat-row";
+          row.innerHTML = `
+            <div class="mod-stat-head">
+              <span class="mod-stat-name">M${modId} — ${mod.title}</span>
+              <span class="mod-stat-nums">${stats.ok}/${stats.total} (${p}%)</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${p}%"></div>
+            </div>
+          `;
+          breakdownEl.appendChild(row);
+        });
+
+      state.reviewFilter = errCount > 0 ? "err" : "all";
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      document.querySelectorAll(".filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.review === state.reviewFilter);
+      });
+
+      const listEl = document.getElementById("review-list");
+      listEl.innerHTML = "";
+      const items = state.reviewFilter === "err"
+        ? state.history.filter(h => !h.isCorrect)
+        : state.history;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--ink-muted); font-size:0.9rem;">Nessun errore in questa sessione — ottimo lavoro!</p>`;
+        return;
+      }
+
+      items.forEach(h => {
+        const q = h.question;
+        const div = document.createElement("div");
+        div.className = `review-item ${h.isCorrect ? "ok" : "err"}`;
+
+        let ansHtml = "";
+        if (q.type === "vf" || q.type === "mc") {
+          const userOpt = q.options.find(o => o.key === h.userAnswer);
+          const rightOpt = q.options.find(o => o.key === q.answer);
+          const formatOpt = (opt) => q.type === "vf"
+            ? opt.key
+            : `${opt.key.toUpperCase()}. ${opt.labelHtml}`;
+          if (h.isCorrect) {
+            ansHtml = `<div><span class="tag-ok">✓ Tua risposta:</span> ${formatOpt(userOpt)}</div>`;
+          } else {
+            ansHtml = `
+              <div><span class="tag-err">✗ Tua risposta:</span> ${formatOpt(userOpt)}</div>
+              <div><span class="tag-ok">✓ Risposta corretta:</span> ${formatOpt(rightOpt)}</div>
+            `;
+          }
+        } else {
+          ansHtml = h.isCorrect
+            ? `<div><span class="tag-ok">✓ Autovalutazione: sapevi rispondere</span></div>`
+            : `<div><span class="tag-err">✗ Autovalutazione: da ripassare</span></div>`;
+        }
+
+        div.innerHTML = `
+          <div class="q-badges">
+            <span class="badge badge-module">Modulo ${q.module}</span>
+            <span class="badge badge-type">${TYPE_LABELS[q.type]} · #${q.id}</span>
+          </div>
+          <div class="review-q">${q.promptHtml}</div>
+          <div class="review-ans">${ansHtml}</div>
+          <div class="review-exp">${q.explanationHtml}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.querySelectorAll(".type-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const t = pill.dataset.type;
+        if (state.selectedTypes.has(t)) {
+          state.selectedTypes.delete(t);
+        } else {
+          state.selectedTypes.add(t);
+        }
+        renderSetup();
+      });
+    });
+
+    document.getElementById("btn-select-all").addEventListener("click", () => {
+      MODULES.forEach(m => state.selectedModules.add(m.id));
+      renderSetup();
+    });
+
+    document.getElementById("btn-select-none").addEventListener("click", () => {
+      state.selectedModules.clear();
+      renderSetup();
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => startQuiz());
+    document.getElementById("btn-exit").addEventListener("click", handleExitQuiz);
+    document.getElementById("btn-next").addEventListener("click", goNextQuestion);
+    document.getElementById("btn-reveal-open").addEventListener("click", handleRevealOpen);
+    document.getElementById("btn-open-ok").addEventListener("click", () => handleGradeOpen(true));
+    document.getElementById("btn-open-err").addEventListener("click", () => handleGradeOpen(false));
+
+    document.getElementById("btn-retry-errors").addEventListener("click", () => {
+      const wrongQs = state.history.filter(h => !h.isCorrect).map(h => h.question);
+      startQuiz(wrongQs);
+    });
+
+    document.getElementById("btn-retry-same").addEventListener("click", () => startQuiz());
+    document.getElementById("btn-back-setup").addEventListener("click", () => {
+      showScreen("setup");
+      renderSetup();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        state.reviewFilter = chip.dataset.review;
+        renderReviewList();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const quizVisible = !document.getElementById("screen-quiz").classList.contains("hidden");
+      if (!quizVisible) return;
+      if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+
+      const q = state.deck[state.index];
+      if (!q) return;
+
+      if (state.answeredCurrent) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goNextQuestion();
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (q.type === "vf") {
+        if (key === "v" || key === "1") {
+          e.preventDefault();
+          handleChoiceAnswer("Vero");
+        } else if (key === "f" || key === "2") {
+          e.preventDefault();
+          handleChoiceAnswer("Falso");
+        }
+      } else if (q.type === "mc") {
+        if (["a", "b", "c", "d", "e", "f"].includes(key)) {
+          e.preventDefault();
+          handleChoiceAnswer(key);
+        } else if (["1", "2", "3", "4", "5", "6"].includes(key)) {
+          e.preventDefault();
+          handleChoiceAnswer(["a", "b", "c", "d", "e", "f"][Number(key) - 1]);
+        }
+      }
+    });
+
+    renderSetup();
+  </script>
+</body>
+</html>
