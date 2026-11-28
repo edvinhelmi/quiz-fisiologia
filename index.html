@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" id="theme-color-meta" content="#0f766e" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Quiz Fisiologia" />
@@ -12,11 +13,25 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon.svg" />
   <title>Quiz di Fisiologia — Primo Parziale</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("quiz_fisiologia_theme_v1");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1117" : "#0f766e");
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #f6f7f4;
       --surface: #ffffff;
       --surface-subtle: #f9fafb;
+      --surface-glass: rgba(255, 255, 255, 0.96);
+      --footer-glass: rgba(246, 247, 244, 0.95);
       --border: #e4e7ec;
       --border-strong: #cbd5e1;
       --ink: #111827;
@@ -27,14 +42,24 @@
       --accent-hover: #115e59;
       --accent-soft: #f0fdfa;
       --accent-border: #99f6e4;
+      --accent-ink: #115e59;
 
       --ok: #15803d;
       --ok-soft: #f0fdf4;
       --ok-border: #86efac;
+      --ok-ink: #14532d;
 
       --err: #be123c;
       --err-soft: #fff1f2;
       --err-border: #fda4af;
+      --err-ink: #881337;
+
+      --code-bg: #f1f5f9;
+      --code-ink: #0f172a;
+      --code-border: #e2e8f0;
+      --chip-bg: #f3f4f6;
+      --track-bg: #e5e7eb;
+      --ghost-hover: rgba(229, 231, 235, 0.55);
 
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -43,6 +68,45 @@
       --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.07);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c1117;
+      --surface: #151c24;
+      --surface-subtle: #1b242f;
+      --surface-glass: rgba(21, 28, 36, 0.94);
+      --footer-glass: rgba(12, 17, 23, 0.95);
+      --border: #263241;
+      --border-strong: #374659;
+      --ink: #e8eef5;
+      --ink-secondary: #a5b4c7;
+      --ink-muted: #7c8da3;
+
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-border: rgba(45, 212, 191, 0.36);
+      --accent-ink: #5eead4;
+
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --ok-border: rgba(74, 222, 128, 0.42);
+      --ok-ink: #bbf7d0;
+
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.14);
+      --err-border: rgba(251, 113, 133, 0.44);
+      --err-ink: #fecdd3;
+
+      --code-bg: #1e293b;
+      --code-ink: #e2e8f0;
+      --code-border: #334155;
+      --chip-bg: #1e2835;
+      --track-bg: #243040;
+      --ghost-hover: rgba(148, 163, 184, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -79,12 +143,60 @@
     code {
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       font-size: 0.88em;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: var(--code-bg);
+      color: var(--code-ink);
       padding: 1px 6px;
       border-radius: 5px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--code-border);
       word-break: break-word;
+    }
+
+    /* ---------- GLOBAL THEME BAR ---------- */
+    .app-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover {
+        border-color: var(--border-strong);
+        color: var(--ink);
+      }
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .theme-toggle.compact {
+      padding: 6px 10px;
+      min-height: 36px;
+    }
+
+    .theme-toggle.compact .theme-label {
+      display: none;
     }
 
     /* ---------- HEADER (HOME) ---------- */
@@ -100,12 +212,12 @@
       font-weight: 650;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-ink);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .hero h1 {
@@ -204,7 +316,7 @@
     .type-pill.active {
       border-color: var(--accent);
       background: var(--accent-soft);
-      color: var(--accent-hover);
+      color: var(--accent-ink);
     }
 
     .type-pill .dot {
@@ -217,7 +329,7 @@
       justify-content: center;
       font-size: 11px;
       line-height: 1;
-      background: #fff;
+      background: var(--surface);
       color: transparent;
       flex-shrink: 0;
     }
@@ -235,7 +347,7 @@
     }
 
     .type-pill.active .pill-count {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     /* ---------- MODULE GRID ---------- */
@@ -289,7 +401,7 @@
       margin-top: 1px;
       border-radius: 6px;
       border: 1.5px solid var(--border-strong);
-      background: #fff;
+      background: var(--surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -345,7 +457,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--surface-glass);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
@@ -428,7 +540,7 @@
 
     @media (hover: hover) {
       .btn-ghost:hover {
-        background: #e5e7eb80;
+        background: var(--ghost-hover);
         color: var(--ink);
       }
     }
@@ -451,6 +563,12 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .quiz-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .progress-label {
@@ -493,7 +611,7 @@
     .progress-track {
       width: 100%;
       height: 6px;
-      background: #e5e7eb;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 18px;
@@ -541,12 +659,12 @@
 
     .badge-module {
       background: var(--accent-soft);
-      color: var(--accent-hover);
+      color: var(--accent-ink);
       border: 1px solid var(--accent-border);
     }
 
     .badge-type {
-      background: #f3f4f6;
+      background: var(--chip-bg);
       color: var(--ink-secondary);
       border: 1px solid var(--border);
     }
@@ -629,7 +747,7 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: #f3f4f6;
+      background: var(--chip-bg);
       border: 1px solid var(--border);
       color: var(--ink-secondary);
       font-size: 0.82rem;
@@ -659,7 +777,7 @@
     .opt-btn.is-correct {
       border-color: var(--ok);
       background: var(--ok-soft);
-      color: #14532d;
+      color: var(--ok-ink);
     }
 
     .opt-btn.is-correct .opt-key {
@@ -671,7 +789,7 @@
     .opt-btn.is-wrong {
       border-color: var(--err);
       background: var(--err-soft);
-      color: #881337;
+      color: var(--err-ink);
     }
 
     .opt-btn.is-wrong .opt-key {
@@ -681,7 +799,7 @@
     }
 
     .opt-btn.is-dimmed {
-      opacity: 0.55;
+      opacity: 0.52;
     }
 
     /* ---------- OPEN QUESTION AREA ---------- */
@@ -708,7 +826,7 @@
     .open-textarea:focus {
       outline: none;
       border-color: var(--accent);
-      background: #fff;
+      background: var(--surface);
     }
 
     .self-grade-row {
@@ -743,7 +861,7 @@
     }
 
     .feedback-box.neutral {
-      background: #f8fafc;
+      background: var(--surface-subtle);
       border-color: var(--border-strong);
     }
 
@@ -785,8 +903,8 @@
       padding: 1px 6px;
       font-size: 0.76rem;
       font-family: ui-monospace, monospace;
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-strong);
       border-radius: 5px;
       color: var(--ink-secondary);
     }
@@ -893,7 +1011,7 @@
     .mini-bar {
       width: 100%;
       height: 7px;
-      background: #e5e7eb;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -922,8 +1040,8 @@
     }
 
     .filter-chip.active {
-      background: var(--ink);
-      border-color: var(--ink);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
@@ -1028,7 +1146,7 @@
         bottom: 0;
         margin-top: 0;
         padding: 12px 14px calc(12px + var(--safe-bottom));
-        background: rgba(246, 247, 244, 0.95);
+        background: var(--footer-glass);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-top: 1px solid var(--border);
@@ -1053,7 +1171,13 @@
     <!-- ==================== SETUP SCREEN ==================== -->
     <section id="screen-setup">
       <header class="hero">
-        <span class="eyebrow">Fisiologia Cellulare · Primo Parziale</span>
+        <div class="app-header-row">
+          <span class="eyebrow">Fisiologia Cellulare · Primo Parziale</span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambia tema chiaro/scuro">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label">Notte</span>
+          </button>
+        </div>
         <h1>Esercitazione a Quiz</h1>
         <p>Scegli gli argomenti, rispondi in ordine casuale e controlla subito la correzione commentata.</p>
       </header>
@@ -1103,9 +1227,15 @@
       <div class="quiz-topbar">
         <button type="button" class="btn btn-ghost" id="btn-exit">← Esci</button>
         <div class="progress-label" id="quiz-progress-label">1 / 1</div>
-        <div class="score-pills">
-          <span class="score-pill ok" id="live-ok">✓ 0</span>
-          <span class="score-pill err" id="live-err">✗ 0</span>
+        <div class="quiz-topbar-right">
+          <div class="score-pills">
+            <span class="score-pill ok" id="live-ok">✓ 0</span>
+            <span class="score-pill err" id="live-err">✗ 0</span>
+          </div>
+          <button type="button" class="theme-toggle compact" data-theme-toggle aria-label="Cambia tema chiaro/scuro" title="Cambia tema">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label">Notte</span>
+          </button>
         </div>
       </div>
       <div class="progress-track">
@@ -1153,8 +1283,14 @@
 
     <!-- ==================== SUMMARY SCREEN ==================== -->
     <section id="screen-summary" class="hidden">
-      <div class="panel summary-hero">
+      <div class="app-header-row" style="margin-bottom: 12px;">
         <span class="eyebrow" id="summary-eyebrow">Sessione conclusa</span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambia tema chiaro/scuro">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Notte</span>
+        </button>
+      </div>
+      <div class="panel summary-hero">
         <div class="summary-score-big" id="summary-pct">0%</div>
         <p class="summary-sub" id="summary-sub"></p>
 
@@ -1213,6 +1349,39 @@
       open: "Domanda Aperta"
     };
     const STORAGE_KEY = "quiz_fisiologia_prefs_v1";
+    const THEME_KEY = "quiz_fisiologia_theme_v1";
+
+    // ==================== THEME (DAY / NIGHT) ====================
+    function applyTheme(theme, persist = false) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.getElementById("theme-color-meta");
+      if (meta) {
+        meta.setAttribute("content", theme === "dark" ? "#0c1117" : "#0f766e");
+      }
+      document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
+        const icon = btn.querySelector(".theme-icon");
+        const label = btn.querySelector(".theme-label");
+        const isDark = theme === "dark";
+        if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+        if (label) label.textContent = isDark ? "Giorno" : "Notte";
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("title", isDark ? "Passa a modalità giorno" : "Passa a modalità notte");
+      });
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      }
+    }
+
+    function initTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current, false);
+      document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          applyTheme(cur === "dark" ? "light" : "dark", true);
+        });
+      });
+    }
 
     // ==================== STATE ====================
     function loadPrefs() {
@@ -1760,6 +1929,7 @@
       }
     });
 
+    initTheme();
     renderSetup();
   </script>
 </body>
