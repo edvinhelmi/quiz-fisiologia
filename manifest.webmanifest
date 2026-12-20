@@ -1,7 +1,7 @@
 {
-  "name": "Quiz di Fisiologia — Primo Parziale",
+  "name": "Quiz di Fisiologia — Primo & Secondo Parziale",
   "short_name": "Quiz Fisiologia",
-  "description": "Esercitazione a quiz con correzione in tempo reale per il primo parziale di Fisiologia Cellulare e degli Organismi (UniTN).",
+  "description": "Esercitazione a quiz con correzione in tempo reale per il Primo e Secondo Parziale di Fisiologia Cellulare e degli Organismi (UniTN).",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f7f4",
